@@ -220,86 +220,76 @@ h1.go{animation:up .45s var(--ease)}
 </style>
 
 <style>
-/* manual stats */
-.sxslots{margin-bottom:10px}.sxslots i.ok{font-style:normal;margin-left:6px;color:#2f9e44}.sxslots button[aria-pressed=true] i.ok{color:inherit}
-
-.sxrecs .note{margin:0 0 10px}.sxrcl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.sxrc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-align:left}
-.sxrc b{font-size:14px}.sxrc span{font-size:12px;color:var(--mut);font-weight:700}
-.sxrc.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sxrc.on span{color:inherit;opacity:.75}
-.sxadd,.sxact{display:flex;flex-wrap:wrap;gap:8px}.sxact{margin-bottom:10px}.sxdel{color:#e03131}
-.sxtw{overflow-x:auto}.sxdyn table{border-collapse:collapse;width:100%;font-size:14px}
-.sxdyn th,.sxdyn td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-.sxdyn th:first-child,.sxdyn td:first-child{text-align:left;font-weight:800}
-.sxdyn th small{display:block;color:var(--mut);font-weight:600;font-size:11.5px}
-.sxdyn td em{display:block;font-style:normal;font-size:12px;font-weight:800}.sxdyn em.cg{color:#2f9e44}.sxdyn em.cb{color:#e03131}
-.sxbar .sxbs{flex:0 1 auto}
-.sxtag{color:#2a3cff}
-
-.sxsub{display:grid;gap:12px}
-.sxst{display:flex;align-items:center;gap:16px;justify-content:space-between}
+/* stats v2 */
+.sxbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.sxbar .sxtabs{flex:1 1 380px}.sxbar .sxper{flex:0 1 auto}
+.seg.sm button{min-height:36px;padding:0 12px;font-size:13.5px}
+.tiles.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile .cmp{display:block;font-size:12px;font-weight:800;margin-top:2px}.tile .cmp.cgood{color:#2f9e44}.tile .cmp.cbad{color:#f03e3e}.tile .cmp.eq{color:var(--mut)}.tile.ac .cmp{color:inherit!important;opacity:.85}
+.sxhint{margin:0 0 10px}
+.sxsub{display:grid;gap:12px}.sxst{display:flex;align-items:center;gap:16px;justify-content:space-between}
 .sxst small{color:var(--mut);font-weight:800;font-size:12.5px}.sxst b{display:block;font:700 clamp(28px,7vw,38px)/1.1 "Dela Gothic One"}
 .sxdl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--mut);margin-top:4px}
 .sxd{font-weight:900;padding:2px 8px;border-radius:20px;font-size:13px}.sxd.p{background:#2f9e4422;color:#2f9e44}.sxd.m{background:#f03e3e1f;color:#e03131}.sxd.z{background:var(--bg);color:var(--mut)}
 .sxsp{display:inline-flex;gap:6px;align-items:center}
 .sxspark{width:140px;height:44px;flex:none}.sxspark polyline{fill:none;stroke:#2a3cff;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .sxsf{display:grid;grid-template-columns:150px 1fr auto;gap:8px}
-.sxsf input{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;min-width:0}
+.sxsf input,.sxg input,.sxg select,.sxpm select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;min-width:0;width:100%}
 .sxhl{display:flex;flex-wrap:wrap;gap:6px}
-.sxh{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border-radius:20px;padding:4px 4px 4px 11px;font-size:12.5px;font-weight:700;color:var(--mut)}
-.sxh b{color:var(--ink)}.sxh .sxd{font-size:12px;padding:1px 6px}
-.sxh button{min-width:26px;height:26px;border-radius:13px;color:var(--mut);font-weight:900;padding:0 6px}.sxh button:hover{background:var(--line);color:var(--ink)}
-@media (max-width:700px){.sxsf{grid-template-columns:1fr 1fr}.sxsf button{grid-column:1/-1}.sxspark{width:96px}}
-
-.sxm .sxsum{margin:0 0 12px;padding:12px 14px;border-radius:9px;font-weight:700;line-height:1.45}
-.sxm .sxsum.w{background:color-mix(in srgb,#f03e3e 9%,var(--card))}.sxm .sxsum.g{background:color-mix(in srgb,#2f9e44 10%,var(--card))}
-.sxr{padding:12px 0;border-top:1px solid var(--line)}.sxr:first-of-type{border-top:0}
-.sxrh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.sxrh span{font-weight:800;min-width:120px}.sxrh b{font-size:18px}
-.sxrh em{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;padding:3px 9px;border-radius:20px}
-.sxrh .bg{background:#2f9e4422;color:#2f9e44}.sxrh .bn{background:var(--bg);color:var(--mut)}.sxrh .bw{background:#f03e3e1f;color:#e03131}.sxrh .bi{background:var(--bg);color:var(--mut)}
-.sxr p{margin:5px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}
-
-.sxbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.sxbar .sxtabs{flex:1 1 320px}.sxbar .sxper{flex:0 1 auto}
-.seg.sm button{min-height:36px;padding:0 12px;font-size:13.5px}
-.sxl{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
-.sxc{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;animation:up .4s var(--ease) both;transition:transform .2s,border-color .2s;width:100%}
-.sxc:hover{transform:translateY(-2px);border-color:var(--ink)}
-.sxc .th{width:56px;height:70px;flex:none;border-radius:8px;object-fit:cover}
-.sxb{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
-.sxb .t{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sxb .meta,.sxph .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--mut);font-weight:700}
-.meta .pl{color:#f08c00}
-.sxnums{display:flex;gap:14px;margin-top:2px;font-size:11.5px;color:var(--mut);font-weight:700}
-.sxnums span{display:flex;flex-direction:column}.sxnums b{font-size:16px;color:var(--ink)}
-.sxnums .add{color:#2a3cff;font-size:13px}
+.sxh{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border-radius:20px;padding:4px 4px 4px 11px;font-size:12.5px;font-weight:700;color:var(--mut)}.sxh b{color:var(--ink)}.sxh .sxd{font-size:12px;padding:1px 6px}
+.sxh button{min-width:26px;height:26px;border-radius:13px;color:var(--mut);font-weight:900;padding:0 6px}
+.sxgoals .ph,.sxrep .ph,.sxa .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sxgbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sxgb div{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:800}.sxgb b small{color:var(--mut);font-weight:700}
+.sxgb i{display:block;height:9px;background:var(--bg);border-radius:6px;margin:6px 0 3px;overflow:hidden}.sxgb i em{display:block;height:100%;border-radius:6px;transition:width .7s var(--ease)}
+.sxgb em.g{background:#2f9e44}.sxgb em.n{background:#f08c00}.sxgb em.w{background:#f03e3e}.sxgb>small{color:var(--mut);font-weight:700;font-size:12px}
+.sxgks{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.sxgk{flex:1 1 140px;padding:10px 12px;border-radius:9px;background:var(--bg)}
+.sxgk span,.sxgk small{display:block;font-size:12px;font-weight:800;color:var(--mut)}.sxgk b{font-size:20px}.sxgk.g b{color:#2f9e44}.sxgk.w b{color:#e03131}
+.sxi3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.sxi3 h3{font-size:14px;margin:0 0 8px}
 .sxa ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.sxn{padding:10px 12px 10px 34px;border-radius:9px;background:var(--bg);font-size:14px;line-height:1.45;position:relative}
-.sxn:before{position:absolute;left:12px;top:10px;font-weight:900}
-.sxn.g:before{content:'▲';color:#2f9e44}.sxn.w:before{content:'!';color:#f03e3e}.sxn.i:before{content:'•';color:var(--mut)}
+.sxn{padding:10px 12px 10px 32px;border-radius:9px;background:var(--bg);font-size:13.5px;line-height:1.45;position:relative}
+.sxn:before{position:absolute;left:12px;top:10px;font-weight:900}.sxn.g:before{content:'+';color:#2f9e44}.sxn.w:before{content:'−';color:#f03e3e}.sxn.i:before{content:'→';color:#2a3cff}
 .sxn.g{background:color-mix(in srgb,#2f9e44 9%,var(--card))}.sxn.w{background:color-mix(in srgb,#f03e3e 8%,var(--card))}
-.sxty{margin-top:14px;display:grid;gap:6px}.sxty div{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;font-size:13px;font-weight:700}
-.sxty i{display:block;height:10px;border-radius:6px;background:#2a3cff;width:var(--w);transition:width .6s var(--ease)}
-.sxty b{text-align:right}.sxty small{color:var(--mut);font-size:12px}
-.tiles.six{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tile .cmp{display:block;font-size:12px;font-weight:800;margin-top:2px}.tile .cmp.cgood{color:#2f9e44}.tile .cmp.cbad{color:#f03e3e}.tile .cmp.eq{color:var(--mut)}
-.tile.ac .cmp{color:inherit!important;opacity:.85}
-.sxmiss{margin-left:8px;color:#f08c00;font-size:13px;font-family:inherit}
-.sxcur{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mut);margin:0 0 6px}
-.sxcur button{min-width:36px;min-height:32px;border-radius:7px;border:1px solid var(--line);background:var(--card);font-weight:800}
-.sxcur button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.sxrep pre{white-space:pre-wrap;font:14px/1.55 inherit;font-family:inherit;margin:12px 0 0;background:var(--bg);border-radius:9px;padding:14px;max-height:65vh;overflow:auto}
-.sxrep .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sxchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.sxchips button{min-height:34px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:13px}
+.sxchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sxtw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sxt{border-collapse:collapse;width:100%;font-size:14px;background:var(--card);border-radius:12px;overflow:hidden}
+.sxt th,.sxt td{padding:10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.sxt th:first-child,.sxt td:first-child{text-align:left}
+.sxt th{font-size:12px;color:var(--mut);font-weight:800}.sxt th button{font-weight:800;color:inherit}.sxt th button.on{color:var(--ink)}
+.sxt tbody tr{cursor:pointer;transition:background .15s}.sxt tbody tr:hover{background:var(--bg)}
+.sxt td.g{color:#2f9e44;font-weight:800}.sxt td.w{color:#e03131;font-weight:800}.sxt td.sxadd1{text-align:left;color:#2a3cff;font-weight:800}
+.sxtp{display:flex;gap:10px;align-items:center;min-width:200px}
+.sxt td:first-child,.sxt th:first-child{position:sticky;left:0;background:var(--card);z-index:1}.sxt tbody tr:hover td:first-child{background:var(--bg)}
+@media (max-width:760px){.sxtp{min-width:150px}.sxtp .th{display:none}.sxtp b{max-width:150px}}.sxtp .th{width:40px;height:50px;border-radius:7px;object-fit:cover;flex:none}
+.sxtp span{display:flex;flex-direction:column;min-width:0}.sxtp b{max-width:260px;overflow:hidden;text-overflow:ellipsis}.sxtp small{color:var(--mut);font-weight:700;font-size:12px}
+.sxtag{color:#2a3cff;font-weight:800;font-size:12px}
+.sxcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.sxbr{display:grid;grid-template-columns:120px 1fr 64px 76px;gap:8px;align-items:center;font-size:13px;font-weight:700;margin-bottom:7px}
+.sxbr span small{color:var(--mut)}.sxbr i{display:block;height:10px;border-radius:6px;background:#2a3cff;width:var(--w)}.sxbr b{text-align:right}.sxbr em{font-style:normal;color:var(--mut);text-align:right}
+.sxfun{display:grid;gap:8px}.sxfr{display:grid;grid-template-columns:110px 1fr 80px;gap:10px;align-items:center;font-size:13px;font-weight:800}
+.sxfr i{display:block;background:linear-gradient(90deg,#2a3cff,#6a7bff);border-radius:7px;height:30px;width:var(--w);min-width:46px;position:relative}.sxfr i b{position:absolute;left:10px;top:6px;color:#fff;font-size:13px}.sxfr em{font-style:normal;color:var(--mut);text-align:right}
+.sxv{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:900}.sxv.g{background:#2f9e4422;color:#2f9e44}.sxv.n{background:#f08c0022;color:#e67700}.sxv.w{background:#f03e3e1f;color:#e03131}.sxv.i{background:var(--bg);color:var(--mut)}
+.sxm .sxsum{margin:0 0 12px;padding:12px 14px;border-radius:9px;font-weight:700;line-height:1.45}.sxm .sxsum.w{background:color-mix(in srgb,#f03e3e 9%,var(--card))}.sxm .sxsum.g{background:color-mix(in srgb,#2f9e44 10%,var(--card))}
+.sxr{padding:11px 0;border-top:1px solid var(--line)}.sxr:first-of-type{border-top:0}
+.sxrh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.sxrh span{font-weight:800;min-width:150px}.sxrh b{font-size:17px}
+.sxrh em{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;padding:3px 9px;border-radius:20px}.sxrh .bg{background:#2f9e4422;color:#2f9e44}.sxrh .bn{background:var(--bg);color:var(--mut)}.sxrh .bw{background:#f03e3e1f;color:#e03131}
+.sxr p{margin:5px 0 0;font-size:13.5px;line-height:1.5}
+.sxrep pre{white-space:pre-wrap;font:14px/1.55 inherit;font-family:inherit;margin:0;background:var(--bg);border-radius:9px;padding:14px;max-height:65vh;overflow:auto}
+.sxta{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:inherit;font-size:15px;margin:10px 0}
+.sxl{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.sxc{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%}
+.sxc .th{width:48px;height:60px;flex:none;border-radius:8px;object-fit:cover}.sxb{display:flex;flex-direction:column;gap:4px;min-width:0}.sxb .t{font-weight:800}.sxb .meta{font-size:12px;color:var(--mut);font-weight:700}.sxnums .add{color:#2a3cff;font-weight:800;font-size:13px}
 .sxback{display:inline-grid;place-items:center;margin-bottom:12px;text-decoration:none}
 .sxph{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}.sxph .th{width:72px;height:90px;border-radius:9px;object-fit:cover;flex:none}
-.sxph h2{font-size:20px;margin:0 0 6px}.sxph .lnk{display:inline-block;margin-top:8px;font-weight:800;color:#2a3cff}
+.sxph h2{font-size:20px;margin:0 0 6px}.sxph .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--mut);font-weight:700}.meta .pl{color:#f08c00}
+.sxpm{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.sxpm label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800;color:var(--mut)}.sxpm select{min-height:38px;font-size:14px;width:auto}
 .sxph+.seg{margin-bottom:14px;max-width:420px}
-.sxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 14px;align-items:end}
-.sxg .fl span i{display:block}
-.sxg .fl span i{font-style:normal;color:var(--mut);font-weight:600;font-size:11.5px}
-.sxg input,.sxg select{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
-.sxf .note,.sxa .note{color:var(--mut);font-size:13px;margin:0}
-@media (max-width:700px){.sxg{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.six{grid-template-columns:repeat(2,minmax(0,1fr))}.sxl{grid-template-columns:1fr}.sxty div{grid-template-columns:90px 1fr 56px}}
+.sxslots{margin-bottom:10px}.sxslots i.ok{font-style:normal;margin-left:6px;color:#2f9e44}.sxslots button[aria-pressed=true] i.ok{color:inherit}
+.sxact{display:flex;flex-wrap:wrap;gap:8px}.sxdel{color:#e03131}
+.sxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 14px;align-items:end}.sxg .fl span i{display:block;font-style:normal;color:var(--mut);font-weight:600;font-size:11.5px}
+.sxf .note,.sxa .note,.box .note{color:var(--mut);font-size:13px;margin:0 0 8px}
+.sxdyn table{border-collapse:collapse;width:100%;font-size:14px}.sxdyn th,.sxdyn td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.sxdyn th:first-child,.sxdyn td:first-child{text-align:left;font-weight:800}.sxdyn td em{display:block;font-style:normal;font-size:12px;font-weight:800}.sxdyn em.cg{color:#2f9e44}.sxdyn em.cb{color:#e03131}
+@media (max-width:760px){.sxg{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.six{grid-template-columns:repeat(2,minmax(0,1fr))}.sxi3,.sxcols,.sxgbs{grid-template-columns:1fr}.sxsf{grid-template-columns:1fr 1fr}.sxsf button{grid-column:1/-1}.sxspark{width:96px}.sxbr{grid-template-columns:90px 1fr 54px 64px}.sxfr{grid-template-columns:84px 1fr 64px}}
 
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;animation:up .4s var(--ease) both}
@@ -970,7 +960,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
 <script>
 {
 const $=s=>document.querySelector(s);
-let sxTab = 'ig', sxPer = '30', sxOpen = null, sxPostTab = 'ig', sxCopied = false;
+let sxTab = 'ov', sxPer = '30', sxOpen = null, sxPostTab = 'ig', sxCopied = false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -997,7 +987,7 @@ const META={
  review:{k:'Крок 2 з 3',d:'Переглянь креатив і текст. Погодь з датою публікації або поверни на правки.',n:'publish',nl:'Далі: публікація'},
  publish:{k:'Крок 3 з 3',d:'Тільки погоджені пости. Календар показує, що і коли виходить.',n:'stats',nl:'Статистика'},
  trash:{k:'Смітник',d:'Видалені пости. Віднови — і пост повернеться на свій етап, або видали назавжди.',n:'create',nl:'До створення'},
- stats:{k:'Підсумки',d:'Сюди автоматично потрапляє кожен пост із «Публікації». Внось цифри з Instagram і Meta Ads — аналіз і звіт рахуються самі.',n:'create',nl:'До створення'}};
+ stats:{k:'Аналітика',d:'Кожен пост із «Публікації» потрапляє сюди сам. Вноси цифри органіки й реклами — KPI, план/факт, висновки і звіт рахуються автоматично.',n:'create',nl:'До створення'}};
 const LEGACY={board:'create',calendar:'publish',all:'create',feed:'create'};
 
 let allPosts=[],armPurge=null,armEmpty=false,posts=[],settings={sets:[]},db=null,assets=null,sample=null,loaded=false;
@@ -1593,482 +1583,423 @@ const addIdea=x=>save({id:uid(),kind:'post',title:String(x.title||'Ідея'),da
 window.__cpRerender=()=>{render();if(draft){paintMedia();paintPrev()}};
 /* ---------- init ---------- */
 try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelector('#sky svg').pauseAnimations()}catch(_){}
-/* ---------- Статистика (ручна): Instagram + Meta Ads, авто-аналіз і звіт ---------- */
-
+/* ---------- Статистика v2: органіка + реклама, цілі, аналіз і звіт (ручне внесення) ---------- */
+const SX_RUB = ['Продукт', 'Експертність', 'Кейси / застосування', 'Закулісся / команда', 'Відгуки', 'Продаж / оффер', 'Новини', 'Інше'];
+const SX_GOALS = { reach: 'Охоплення', eng: 'Залученість', subs: 'Підписки', leads: 'Ліди / продажі' };
+const SX_SLOTS = { ig: ['7', '30'], ads: ['1', '7', '30'] };
+const SX_TAG = { '1': 'За 1 день', '7': 'За 7 днів', '30': 'За 30 днів' };
 const SX_IG = [
-  ['reach', 'Охоплення', 'унікальні акаунти'],
-  ['views', 'Перегляди', ''],
-  ['likes', 'Вподобання', ''],
-  ['comments', 'Коментарі', ''],
-  ['saves', 'Збереження', ''],
-  ['shares', 'Поширення', ''],
-  ['follows', 'Нові підписки', 'з цього посту'],
-  ['visits', 'Відвідування профілю', ''],
-  ['watch', 'Сер. час перегляду, с', 'для рілс і відео'],
+  ['reach', 'Охоплення', 'унікальні акаунти'], ['views', 'Перегляди', ''], ['likes', 'Вподобання', ''], ['comments', 'Коментарі', ''],
+  ['saves', 'Збереження', ''], ['shares', 'Поширення', ''], ['follows', 'Підписки', 'з цього посту'], ['visits', 'Відвідування профілю', ''],
+  ['taps', 'Кліки по посиланню', 'в профілі / стікері'],
 ];
+const SX_IGV = [['watch', 'Сер. час перегляду, с', ''], ['dur', 'Тривалість відео, с', ''], ['skip', 'Skip rate, %', 'з Instagram']];
 const SX_AD = [
-  ['spend', 'Витрачено', 'сума за кампанію'],
-  ['impressions', 'Покази', ''],
-  ['reach', 'Охоплення', ''],
-  ['clicks', 'Кліки', 'по посиланню'],
-  ['results', 'Результати', ''],
+  ['spend', 'Витрачено, ₴', ''], ['impressions', 'Покази', ''], ['reach', 'Охоплення', ''], ['clicks', 'Кліки по посиланню', 'link clicks'],
+  ['results', 'Результати', 'ліди / повідомлення'], ['qleads', 'Якісні ліди', 'цільові звернення'], ['sales', 'Продажі', 'шт.'], ['revenue', 'Дохід з продажів, ₴', ''],
 ];
-const SX_RES = ['Повідомлення', 'Ліди', 'Кліки по посиланню', 'Підписки', 'Перегляди відео', 'Взаємодії', 'Інше'];
+const SX_ADV = [['plays3', 'Перегляди 3 сек', 'для відео'], ['thru', 'ThruPlay', '15 сек або до кінця']];
+const SX_RES = ['Повідомлення', 'Ліди (форма)', 'Кліки по посиланню', 'Підписки', 'Перегляди відео', 'Інше'];
 
-const sxCur = () => '₴';
 const sxN = v => { const n = +String(v ?? '').replace(',', '.'); return isFinite(n) && n > 0 ? n : 0 };
-const sxHas = o => !!o && Object.entries(o).some(([k, v]) => k !== 'at' && k !== 'rtype' && sxN(v) > 0);
-/* заміри: у кожного поста список записів за датами (через тиждень, через 30 днів, інша дата) */
-const sxAge = (p, d) => p.date && d ? Math.round((pd(d) - pd(p.date)) / 864e5) : null;
-const sxTagOf = (p, d) => { const a = sxAge(p, d); return a == null ? 'x' : a >= 5 && a <= 10 ? '7' : a >= 24 && a <= 40 ? '30' : 'x' };
-const SX_TAG = { '1': 'За 1 день', '7': 'За 7 днів', '30': 'За 30 днів', x: 'За 7 днів' };
-function sxRecs(p, kind) {
-  const key = kind + 'S';
-  const norm = r => { let k = r.k; if (!SX_SLOTS[kind].includes(k)) { const a = sxAge(p, r.d); k = kind === 'ads' && a != null && a <= 3 ? '1' : a != null && a > 15 ? '30' : '7' } return { ...r, k } };
-  const ord = k => SX_SLOTS[kind].indexOf(k);
-  const fin = l => { const m = {}; l.map(norm).forEach(r => { if (!m[r.k] || (r.at || 0) >= (m[r.k].at || 0)) m[r.k] = r }); return Object.values(m).sort((a, b) => ord(a.k) - ord(b.k)) };
-  if (Array.isArray(p[key])) return fin(p[key]);
-  let o = kind === 'ig' ? (p.ig || (p.stats && sxHas({ a: p.stats.reach, b: p.stats.likes, c: p.stats.saves, e: p.stats.com }) ? { reach: p.stats.reach, likes: p.stats.likes, saves: p.stats.saves, comments: p.stats.com } : null)) : p.ads;
-  if (!sxHas(o)) return [];
-  const d = o.at ? ymd(new Date(o.at)) : today();
-  return fin([{ ...o, id: 'r0', d, k: o.k || sxTagOf(p, d) }]);
-}
-let sxBasis = 'last';
-function sxPick(p, kind, basis = sxBasis) {
-  const l = sxRecs(p, kind).filter(sxHas); if (!l.length) return null;
-  if (basis === 'last' || !SX_SLOTS[kind].includes(basis)) return l[l.length - 1];
-  return [...l].reverse().find(r => r.k === basis) || null;
-}
-const sxIG = p => sxPick(p, 'ig');
-const sxAD = p => sxPick(p, 'ads');
+const SX_META = ['at', 'k', 'd', 'id', 'by', 'rtype'];
+const sxHas = o => !!o && Object.entries(o).some(([k, v]) => !SX_META.includes(k) && sxN(v) > 0);
 const sxPct = (a, b) => b > 0 ? a / b * 100 : 0;
 const sxF = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('uk');
 const sxMoney = n => (n >= 100 ? Math.round(n).toLocaleString('uk') : n.toLocaleString('uk', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + ' ₴';
 const sxInt = n => Math.round(n).toLocaleString('uk');
-
-/* метрики одного поста */
-function sxIGm(p, rec) {
-  const s = rec === undefined ? sxIG(p) : rec; if (!sxHas(s)) return null;
-  const g = k => sxN(s[k]);
-  const reach = g('reach'), inter = g('likes') + g('comments') + g('saves') + g('shares');
-  return {
-    reach, views: g('views'), likes: g('likes'), comments: g('comments'), saves: g('saves'), shares: g('shares'),
-    follows: g('follows'), visits: g('visits'), watch: g('watch'), inter,
-    er: sxPct(inter, reach), sr: sxPct(g('saves'), reach), shr: sxPct(g('shares'), reach), fr: reach ? g('follows') / reach * 1000 : 0,
-  };
-}
-function sxADm(p, rec) {
-  const a = rec === undefined ? sxAD(p) : rec; if (!sxHas(a)) return null;
-  const g = k => sxN(a[k]);
-  const spend = g('spend'), imp = g('impressions'), reach = g('reach'), clicks = g('clicks'), res = g('results');
-  return {
-    spend, imp, reach, clicks, res, rtype: a.rtype || 'Результати',
-    cpm: imp ? spend / imp * 1000 : 0, cpc: clicks ? spend / clicks : 0, ctr: sxPct(clicks, imp),
-    freq: reach ? imp / reach : 0, cpr: res ? spend / res : 0,
-  };
-}
-
-/* які пости потрапляють у статистику: все, що пройшло погодження (крок 3) */
-const sxPosts = () => posts.filter(p => p.kind !== 'event' && stage(p) === 3)
-  .sort((a, b) => ((b.date || '0') + (b.time || '')).localeCompare((a.date || '0') + (a.time || '')));
-function sxInPer(p) {
-  if (sxPer === 'all') return true;
-  if (!p.date) return false;
-  return p.date >= addD(today(), -(+sxPer - 1)) && p.date <= today();
-}
-const sxOut = p => !!p.date && p.date <= today();
-const sxPerName = () => ({ '7': 'останні 7 днів', '30': 'останні 30 днів', '90': 'останні 90 днів', all: 'весь час' })[sxPer];
 const avg = (l, f) => l.length ? l.reduce((a, x) => a + f(x), 0) / l.length : 0;
 const sum = (l, f) => l.reduce((a, x) => a + f(x), 0);
 const sxTitle = p => p.title || p.type || 'Пост';
 const sxDate = p => p.date ? fmtDay(p.date) + (p.time ? ', ' + p.time : '') : 'без дати';
+const sxOut = p => !!p.date && p.date <= today();
+const sxAge = (p, d) => p.date && d ? Math.round((pd(d) - pd(p.date)) / 864e5) : null;
 
-/* ---------- аналіз Instagram ---------- */
-function sxIGAnalysis(list) {
-  const d = list.map(p => ({ p, m: sxIGm(p) })).filter(x => x.m);
-  const out = { d, notes: [], tot: null };
-  if (!d.length) return out;
-  const T = {
-    n: d.length, reach: sum(d, x => x.m.reach), views: sum(d, x => x.m.views), inter: sum(d, x => x.m.inter),
-    saves: sum(d, x => x.m.saves), shares: sum(d, x => x.m.shares), follows: sum(d, x => x.m.follows),
-    avgReach: avg(d, x => x.m.reach), avgER: avg(d.filter(x => x.m.reach), x => x.m.er),
-  };
-  out.tot = T;
-  const withR = d.filter(x => x.m.reach > 0);
-  if (withR.length) {
-    const bestR = [...withR].sort((a, b) => b.m.reach - a.m.reach)[0];
-    out.notes.push({ t: 'g', s: `Найбільше охоплення: «${sxTitle(bestR.p)}» (${sxInt(bestR.m.reach)}), це ${sxF(bestR.m.reach / (T.avgReach || 1), 1)}× від середнього.` });
-    if (withR.length > 1) {
-      const bestE = [...withR].sort((a, b) => b.m.er - a.m.er)[0], worstE = [...withR].sort((a, b) => a.m.er - b.m.er)[0];
-      out.notes.push({ t: 'g', s: `Найкраща залученість: «${sxTitle(bestE.p)}» (ER ${sxF(bestE.m.er)}%).` });
-      if (worstE.p.id !== bestE.p.id) out.notes.push({ t: 'w', s: `Найслабша залученість: «${sxTitle(worstE.p)}» (ER ${sxF(worstE.m.er)}%). Подивись хук, обкладинку і перший рядок тексту.` });
-    }
-    if (T.avgER < 1) out.notes.push({ t: 'w', s: `Середній ER ${sxF(T.avgER)}% — низько. Додавай заклик до дії (зберегти, написати в коментарях) і сильніший перший кадр.` });
-    else if (T.avgER >= 3) out.notes.push({ t: 'g', s: `Середній ER ${sxF(T.avgER)}% — сильний показник, аудиторія активно реагує.` });
-    else out.notes.push({ t: 'i', s: `Середній ER ${sxF(T.avgER)}% — нормальний рівень для бізнес-акаунта.` });
-    const sr = sxPct(T.saves, T.reach), shr = sxPct(T.shares, T.reach);
-    if (sr >= 1) out.notes.push({ t: 'g', s: `Пости часто зберігають (${sxF(sr)}% від охоплення) — корисний контент заходить, роби більше такого.` });
-    if (shr >= 0.8) out.notes.push({ t: 'g', s: `Пости активно поширюють (${sxF(shr)}% від охоплення) — це головний драйвер нового охоплення.` });
-    if (T.follows) out.notes.push({ t: 'i', s: `Пости принесли ${sxInt(T.follows)} підписок — ${sxF(T.follows / (T.reach || 1) * 1000)} на 1000 охоплених.` });
-    // за типом контенту
-    const byT = {};
-    withR.forEach(x => { const k = x.p.type || 'Без типу'; (byT[k] = byT[k] || []).push(x) });
-    const types = Object.entries(byT).map(([k, l]) => ({ k, n: l.length, r: avg(l, x => x.m.reach), e: avg(l, x => x.m.er) })).sort((a, b) => b.r - a.r);
-    out.types = types;
-    if (types.length > 1) out.notes.push({ t: 'g', s: `Найкраще працює формат «${types[0].k}»: в середньому ${sxInt(types[0].r)} охоплення (${types[0].n} пост.), найслабше — «${types[types.length - 1].k}» (${sxInt(types[types.length - 1].r)}).` });
-    // за днем тижня
-    const byD = {};
-    withR.filter(x => x.p.date).forEach(x => { const w = pd(x.p.date).getDay(); (byD[w] = byD[w] || []).push(x.m.reach) });
-    const days = Object.entries(byD).filter(([, l]) => l.length).map(([w, l]) => ({ w: +w, r: l.reduce((a, b) => a + b, 0) / l.length, n: l.length })).sort((a, b) => b.r - a.r);
-    if (withR.length >= 4 && days.length > 1) out.notes.push({ t: 'i', s: `Найкращий день для публікацій: ${WDL[days[0].w]} (в середньому ${sxInt(days[0].r)} охоплення).` });
+/* ---------- дані поста: заміри за фіксовані періоди ---------- */
+function sxRecs(p, kind) {
+  const ord = k => SX_SLOTS[kind].indexOf(k);
+  const norm = r => { let k = r.k; if (!SX_SLOTS[kind].includes(k)) { const a = sxAge(p, r.d); k = kind === 'ads' && a != null && a <= 3 ? '1' : a != null && a > 15 ? '30' : '7' } return { ...r, k } };
+  const fin = l => { const m = {}; l.filter(sxHas).map(norm).forEach(r => { if (!m[r.k] || (r.at || 0) >= (m[r.k].at || 0)) m[r.k] = r }); return Object.values(m).sort((a, b) => ord(a.k) - ord(b.k)) };
+  const arr = p[kind + 'S'];
+  if (Array.isArray(arr)) return fin(arr);
+  const o = kind === 'ig' ? (p.ig || (p.stats && sxHas({ a: p.stats.reach, b: p.stats.likes }) ? { reach: p.stats.reach, likes: p.stats.likes, saves: p.stats.saves, comments: p.stats.com } : null)) : p.ads;
+  if (!sxHas(o)) return [];
+  return fin([{ ...o, id: 'r0', d: o.at ? ymd(new Date(o.at)) : today() }]);
+}
+let sxBasis = 'best';
+/* best = найдовший доступний замір (30 > 7 > 1): саме так порівнюють пости в звітах */
+function sxPick(p, kind, basis = sxBasis) {
+  const l = sxRecs(p, kind); if (!l.length) return null;
+  if (basis === 'best' || !SX_SLOTS[kind].includes(basis)) return l[l.length - 1];
+  return l.find(r => r.k === basis) || null;
+}
+
+/* ---------- метрики ---------- */
+function sxIGm(rec, p) {
+  if (!sxHas(rec)) return null;
+  const g = k => sxN(rec[k]);
+  const reach = g('reach'), inter = g('likes') + g('comments') + g('saves') + g('shares');
+  const m = { reach, views: g('views'), likes: g('likes'), comments: g('comments'), saves: g('saves'), shares: g('shares'), follows: g('follows'), visits: g('visits'), taps: g('taps'), watch: g('watch'), dur: g('dur'), skip: g('skip'), inter };
+  m.er = sxPct(inter, reach); m.sr = sxPct(m.saves, reach); m.shr = sxPct(m.shares, reach); m.cr = sxPct(m.comments, reach);
+  m.fr = reach ? m.follows / reach * 1000 : 0; m.vr = sxPct(m.visits, reach); m.pvf = m.visits ? sxPct(m.follows, m.visits) : 0;
+  m.ret = m.watch && m.dur ? Math.min(100, sxPct(m.watch, m.dur)) : 0; m.rv = reach && m.views ? m.views / reach : 0;
+  m.deep = sxPct(m.saves + m.shares, reach); // «глибокі» взаємодії — головний сигнал для алгоритму
+  return m;
+}
+function sxADm(rec) {
+  if (!sxHas(rec)) return null;
+  const g = k => sxN(rec[k]);
+  const m = { spend: g('spend'), imp: g('impressions'), reach: g('reach'), clicks: g('clicks'), res: g('results'), ql: g('qleads'), sales: g('sales'), rev: g('revenue'), p3: g('plays3'), thru: g('thru'), rtype: rec.rtype || 'Результати' };
+  m.cpm = m.imp ? m.spend / m.imp * 1000 : 0; m.ctr = sxPct(m.clicks, m.imp); m.cpc = m.clicks ? m.spend / m.clicks : 0;
+  m.freq = m.reach ? m.imp / m.reach : 0; m.cr = m.clicks ? sxPct(m.res, m.clicks) : 0; m.cpr = m.res ? m.spend / m.res : 0;
+  m.qr = m.res && m.ql ? sxPct(m.ql, m.res) : 0; m.cpql = m.ql ? m.spend / m.ql : 0; m.cac = m.sales ? m.spend / m.sales : 0;
+  m.romi = m.rev && m.spend ? (m.rev - m.spend) / m.spend * 100 : null; m.roas = m.rev && m.spend ? m.rev / m.spend : 0;
+  m.hook = m.p3 && m.imp ? sxPct(m.p3, m.imp) : 0; m.hold = m.thru && m.p3 ? sxPct(m.thru, m.p3) : 0;
+  return m;
+}
+const sxAgg = l => { // сума рекламних замірів
+  const s = k => sum(l, x => x[k]);
+  const a = { spend: s('spend'), imp: s('imp'), reach: s('reach'), clicks: s('clicks'), res: s('res'), ql: s('ql'), sales: s('sales'), rev: s('rev'), p3: s('p3'), thru: s('thru'), rtype: (l[0] || {}).rtype || 'Результати' };
+  a.cpm = a.imp ? a.spend / a.imp * 1000 : 0; a.ctr = sxPct(a.clicks, a.imp); a.cpc = a.clicks ? a.spend / a.clicks : 0; a.freq = a.reach ? a.imp / a.reach : 0;
+  a.cr = a.clicks ? sxPct(a.res, a.clicks) : 0; a.cpr = a.res ? a.spend / a.res : 0; a.qr = a.res && a.ql ? sxPct(a.ql, a.res) : 0; a.cpql = a.ql ? a.spend / a.ql : 0;
+  a.cac = a.sales ? a.spend / a.sales : 0; a.romi = a.rev && a.spend ? (a.rev - a.spend) / a.spend * 100 : null; a.roas = a.rev && a.spend ? a.rev / a.spend : 0;
+  const vi = sum(l.filter(x => x.p3 > 0), x => x.imp); a.hook = a.p3 && vi ? sxPct(a.p3, vi) : 0; a.hold = a.thru && a.p3 ? sxPct(a.thru, a.p3) : 0;
+  return a;
+};
+
+/* ---------- період ---------- */
+const sxPosts = () => posts.filter(p => p.kind !== 'event' && stage(p) === 3)
+  .sort((a, b) => ((b.date || '0') + (b.time || '')).localeCompare((a.date || '0') + (a.time || '')));
+const sxRange = (shift = 0) => { if (sxPer === 'all') return null; const n = +sxPer, to = addD(today(), -n * shift), from = addD(to, -(n - 1)); return [from, to] };
+const sxIn = (p, shift = 0) => { const r = sxRange(shift); if (!r) return shift === 0; return !!p.date && p.date >= r[0] && p.date <= r[1] };
+const sxPerName = () => ({ '7': 'останні 7 днів', '30': 'останні 30 днів', '90': 'останні 90 днів', all: 'весь час' })[sxPer];
+const sxGoal = () => settings.goals || {};
+const sxGoalScale = () => sxPer === 'all' ? null : +sxPer / 30;
+
+/* зведені показники за період */
+function sxSnap(shift = 0) {
+  const l = sxPosts().filter(p => sxIn(p, shift)), pub = l.filter(sxOut);
+  const ig = l.map(p => ({ p, m: sxIGm(sxPick(p, 'ig'), p) })).filter(x => x.m);
+  const ad = l.map(p => ({ p, m: sxADm(sxPick(p, 'ads')) })).filter(x => x.m);
+  const O = { posts: pub.length, withData: ig.length, reach: sum(ig, x => x.m.reach), views: sum(ig, x => x.m.views), inter: sum(ig, x => x.m.inter),
+    saves: sum(ig, x => x.m.saves), shares: sum(ig, x => x.m.shares), follows: sum(ig, x => x.m.follows), visits: sum(ig, x => x.m.visits) };
+  const wr = ig.filter(x => x.m.reach);
+  O.avgReach = avg(wr, x => x.m.reach); O.er = avg(wr, x => x.m.er); O.deep = avg(wr, x => x.m.deep);
+  const A = ad.length ? sxAgg(ad.map(x => x.m)) : null;
+  return { l, pub, ig, ad, O, A };
+}
+const sxDelta = (a, b, lowGood) => { if (!b || a == null) return ''; const d = (a / b - 1) * 100; if (!isFinite(d)) return ''; if (Math.abs(d) < 3) return '<span class="cmp eq">≈ як раніше</span>';
+  const good = lowGood ? d < 0 : d > 0; return `<span class="cmp ${good ? 'cgood' : 'cbad'}">${d > 0 ? '▲' : '▼'} ${sxF(Math.abs(d), 0)}% до попер.</span>` };
+
+/* ---------- оцінки (бенчмарки для бізнес-акаунтів Instagram і Meta Ads) ---------- */
+const SX_STN = { g: 'Добре', n: 'Норма', w: 'Слабко', i: '' };
+const sxLvl = (v, lo, hi, lowGood) => !v ? 'i' : lowGood ? (v <= lo ? 'g' : v >= hi ? 'w' : 'n') : (v >= hi ? 'g' : v < lo ? 'w' : 'n');
+const sxRel = (v, a, lowGood) => !v || !a ? 'i' : lowGood ? (v <= a * 0.8 ? 'g' : v >= a * 1.3 ? 'w' : 'n') : (v >= a * 1.2 ? 'g' : v <= a * 0.75 ? 'w' : 'n');
+
+/* вердикт по креативу — як таргетолог вирішує долю оголошення */
+function sxVerdict(m, ref) {
+  const tgt = sxN(sxGoal().cpl) || ref.cpr || 0;
+  if (m.spend && !m.res) return m.spend >= (tgt || 0) * 2 && tgt ? { k: 'off', t: 'Вимкнути', s: 'Витрачено вдвічі більше за цільову ціну ліда без жодного результату.' } : { k: 'test', t: 'Набрати дані', s: 'Результатів ще немає — дай кампанії набрати статистику або перевір ціль.' };
+  if (!m.res) return { k: 'test', t: 'Набрати дані', s: 'Немає результатів для оцінки.' };
+  if (m.res < 3) return { k: 'test', t: 'Набрати дані', s: 'Менше 3 результатів — вибірка замала для висновків.' };
+  if (tgt && m.cpr <= tgt * 0.85 && m.freq < 3.5) return { k: 'scale', t: 'Масштабувати', s: `Ціна результату ${sxMoney(m.cpr)} нижча за ціль${sxGoal().cpl ? '' : ' (середнє)'} — піднімай бюджет на 20–30% раз на 2–3 дні.` };
+  if (tgt && m.cpr >= tgt * 1.5) return { k: 'off', t: 'Вимкнути / переробити', s: `Ціна результату ${sxMoney(m.cpr)} у ${sxF(m.cpr / tgt)}× вища за ціль. Переклади бюджет на кращі креативи.` };
+  if (m.freq >= 3.5) return { k: 'opt', t: 'Оновити креатив', s: 'Частота понад 3,5 — аудиторія втомилась від оголошення.' };
+  return { k: 'opt', t: 'Оптимізувати', s: 'Результат у межах норми — тестуй новий хук або аудиторію, щоб здешевити.' };
+}
+
+/* розбір кожної рекламної метрики + вузьке місце воронки */
+function sxAdBreak(m, ref = {}) {
+  const R = [], rt = m.rtype.toLowerCase(), vs = (v, a, f) => a ? ` Середнє по інших креативах — ${f(a)}.` : '';
+  const P = (k, v, st, t) => R.push({ k, v, st, t });
+  P('Витрачено', sxMoney(m.spend), m.spend && !m.res ? 'w' : 'i', m.res ? `На кожен результат пішло ${sxMoney(m.cpr)}.` : 'Без результатів — перевір ціль оптимізації і подію.');
+  if (m.imp) P('Покази', sxInt(m.imp), 'i', m.reach ? `${sxF(m.freq)} показу на людину.` : 'Додай охоплення, щоб побачити частоту.');
+  if (m.freq) P('Частота', sxF(m.freq), m.freq > 3.5 ? 'w' : m.freq > 2.5 ? 'n' : m.freq >= 1.2 ? 'g' : 'n', m.freq > 3.5 ? 'Аудиторія вигоріла: CTR падає, ціна росте. Онови креатив або розшир аудиторію.' : m.freq > 2.5 ? 'На межі втоми — стеж за CTR.' : m.freq >= 1.2 ? 'Оптимально: 1–2 контакти на людину.' : 'Кожен бачив рекламу ~1 раз — є запас для масштабування.');
+  if (m.cpm) { const st = sxRel(m.cpm, ref.cpm, true); P('CPM', sxMoney(m.cpm), st, `Ціна 1000 показів — «вартість уваги» аудиторії.${vs(m.cpm, ref.cpm, sxMoney)} ${st === 'w' ? 'Дорого: вузька аудиторія або конкуренція. Спробуй ширшу аудиторію, Advantage+ або інші плейсменти.' : st === 'g' ? 'Дешеві покази — добре для масштабу.' : ''}`) }
+  if (m.hook) P('Hook rate', sxF(m.hook) + '%', sxLvl(m.hook, 20, 30), `Частка показів, де дивились 3+ сек. Норма — 25–30%. ${m.hook < 20 ? 'Перші 3 секунди не зупиняють скрол: сильніший перший кадр, рух, текст-хук на екрані.' : m.hook >= 30 ? 'Хук працює — використай цей початок в інших відео.' : ''}`);
+  if (m.hold) P('Hold rate', sxF(m.hold) + '%', sxLvl(m.hold, 25, 40), `З тих, хто зачепився, скільки додивились до ThruPlay. ${m.hold < 25 ? 'Середина відео провисає — скороти, додай динаміки і цінність раніше.' : m.hold >= 40 ? 'Відео тримає увагу.' : ''}`);
+  if (m.imp) { const st = sxLvl(m.ctr, 0.8, 1.5); P('CTR (link)', sxF(m.ctr, 2) + '%', st, `Частка показів, що закінчились кліком. Орієнтир для Meta — 1–1,5%.${vs(m.ctr, ref.ctr, x => sxF(x, 2) + '%')} ${st === 'w' ? 'Креатив або оффер не мотивує клікнути: чіткіша вигода, заклик до дії, інший формат.' : st === 'g' ? 'Креатив добре мотивує на клік.' : ''}`) }
+  if (m.cpc) { const st = sxRel(m.cpc, ref.cpc, true), why = st === 'w' ? (m.ctr < 0.8 ? ' Причина — низький CTR.' : ref.cpm && m.cpm > ref.cpm * 1.2 ? ' Причина — дорогі покази (CPM).' : '') : ''; P('CPC', sxMoney(m.cpc), st, `Ціна кліку = CPM ÷ (CTR × 10).${vs(m.cpc, ref.cpc, sxMoney)}${why}`) }
+  if (m.clicks) { const st = sxLvl(m.cr, 5, 15); P('Конверсія клік → результат', sxF(m.cr) + '%', st, `Скільки кліків стали ${rt}.${vs(m.cr, ref.cr, x => sxF(x) + '%')} ${st === 'w' ? 'Проблема після кліку: посадка, оффер, швидкість і якість відповіді в директ.' : st === 'g' ? 'Оффер і обробка працюють.' : ''}`) }
+  P(m.rtype, sxInt(m.res), m.res ? 'i' : 'w', m.res && m.reach ? `${sxF(m.res / m.reach * 1000)} на 1000 охоплених.` : m.res ? '' : 'Результатів немає.');
+  if (m.cpr) { const tgt = sxN(sxGoal().cpl), st = tgt ? (m.cpr <= tgt ? 'g' : m.cpr >= tgt * 1.5 ? 'w' : 'n') : sxRel(m.cpr, ref.cpr, true); P('Ціна результату (CPL)', sxMoney(m.cpr), st, `Головна метрика окупності реклами.${tgt ? ` Ціль — ${sxMoney(tgt)}.` : vs(m.cpr, ref.cpr, sxMoney)}${!tgt ? ' Задай цільовий CPL в «Огляді», щоб оцінка була точнішою.' : ''}`) }
+  if (m.ql) P('Якісні ліди', `${sxInt(m.ql)} · ${sxF(m.qr, 0)}%`, sxLvl(m.qr, 30, 60), `Частка цільових серед усіх звернень. Ціна якісного ліда — ${sxMoney(m.cpql)}. ${m.qr < 30 ? 'Багато «сміття»: уточни аудиторію, додай кваліфікацію в креатив (ціна, для кого).' : ''}`);
+  if (m.sales) P('Продажі', `${sxInt(m.sales)} · CAC ${sxMoney(m.cac)}`, 'i', `Вартість залучення одного клієнта. Конверсія лід → продаж: ${sxF(sxPct(m.sales, m.ql || m.res))}%.`);
+  if (m.romi != null) P('ROMI', sxF(m.romi, 0) + '%', m.romi > 50 ? 'g' : m.romi >= 0 ? 'n' : 'w', `Окупність: дохід ${sxMoney(m.rev)} на ${sxMoney(m.spend)} реклами (ROAS ${sxF(m.roas, 2)}). ${m.romi < 0 ? 'Реклама поки не окупається.' : ''}`);
+  const chain = [['Увага (Hook rate)', 'Hook rate'], ['Покази (CPM)', 'CPM'], ['Інтерес (CTR)', 'CTR (link)'], ['Дія після кліку (конверсія)', 'Конверсія клік → результат'], ['Якість лідів', 'Якісні ліди'], ['Втома аудиторії (частота)', 'Частота']];
+  const bad = chain.map(([n, k]) => [n, R.find(r => r.k === k)]).filter(([, r]) => r && r.st === 'w');
+  const summ = bad.length ? `Вузьке місце воронки: ${bad[0][0]}.${bad.length > 1 ? ' Також: ' + bad.slice(1).map(b => b[0].toLowerCase()).join(', ') + '.' : ''}` : R.some(r => r.st === 'g') ? 'Воронка збалансована — слабких ланок немає.' : 'Явних проблем немає.';
+  return { rows: R, sum: summ, bad: bad.length > 0, weak: bad.map(b => b[0]) };
+}
+
+/* ---------- автоматичні висновки ---------- */
+function sxInsights(S, P0) {
+  const out = { win: [], lose: [], hyp: [] }, O = S.O, wr = S.ig.filter(x => x.m.reach);
+  if (wr.length) {
+    const byR = [...wr].sort((a, b) => b.m.reach - a.m.reach), top = byR[0];
+    out.win.push(`Найбільше охоплення — «${sxTitle(top.p)}» (${sxInt(top.m.reach)}, у ${sxF(top.m.reach / (O.avgReach || 1))}× більше за середнє).`);
+    const byD = [...wr].sort((a, b) => b.m.deep - a.m.deep)[0];
+    if (byD.m.deep >= 1) out.win.push(`Найкорисніший для аудиторії — «${sxTitle(byD.p)}»: ${sxF(byD.m.deep)}% охоплених зберегли або поширили.`);
+    if (wr.length >= 3) { const low = byR[byR.length - 1]; out.lose.push(`Найслабший за охопленням — «${sxTitle(low.p)}» (${sxInt(low.m.reach)}). Перевір обкладинку, перші секунди і тему.`) }
+    if (O.er < 1) out.lose.push(`Середній ER ${sxF(O.er)}% — нижче норми для бізнес-акаунта (1–3%).`); else if (O.er >= 3) out.win.push(`Середній ER ${sxF(O.er)}% — вище ринку.`);
+    const grp = (f, min = 1) => { const g = {}; wr.forEach(x => { const k = f(x.p); if (k) (g[k] = g[k] || []).push(x) }); return Object.entries(g).filter(([, l]) => l.length >= min).map(([k, l]) => ({ k, n: l.length, r: avg(l, x => x.m.reach), e: avg(l, x => x.m.er), d: avg(l, x => x.m.deep) })).sort((a, b) => b.r - a.r) };
+    const F = grp(p => p.type); if (F.length > 1) { out.win.push(`Формат-лідер — «${F[0].k}»: ${sxInt(F[0].r)} охоплення в середньому.`); out.hyp.push(`Зробити більше «${F[0].k.toLowerCase()}» і менше «${F[F.length - 1].k.toLowerCase()}» (${sxInt(F[F.length - 1].r)} охоплення).`) }
+    const Rb = grp(p => p.rubric); if (Rb.length > 1) { const bE = [...Rb].sort((a, b) => b.e - a.e)[0]; out.win.push(`Рубрика з найкращою залученістю — «${bE.k}» (ER ${sxF(bE.e)}%).`); const wE = [...Rb].sort((a, b) => a.e - b.e)[0]; if (wE.k !== bE.k) out.hyp.push(`Переглянути подачу рубрики «${wE.k}» (ER ${sxF(wE.e)}%) — спробувати формат рубрики «${bE.k}».`) }
+    const W = grp(p => p.date ? String(pd(p.date).getDay()) : '', 1); if (wr.length >= 5 && W.length > 1) out.hyp.push(`Ставити важливі пости на ${WDL[+W[0].k]} — там найвище охоплення (${sxInt(W[0].r)}).`);
+    const Hh = grp(p => p.time ? (+p.time.slice(0, 2) < 12 ? 'ранок' : +p.time.slice(0, 2) < 17 ? 'день' : 'вечір') : '', 1); if (wr.length >= 5 && Hh.length > 1) out.hyp.push(`Найкращий час публікації — ${Hh[0].k} (${sxInt(Hh[0].r)} охоплення в середньому).`);
+    const sr = avg(wr, x => x.m.sr), shr = avg(wr, x => x.m.shr);
+    if (shr < 0.3) out.hyp.push('Мало поширень: додати контент, яким хочеться поділитись (чеклісти, порівняння, кейси з цифрами).');
+    if (sr < 0.5) out.hyp.push('Мало збережень: робити більше корисних каруселей-інструкцій і шпаргалок.');
+  }
+  if (P0 && P0.O.reach && O.reach) { const d = (O.reach / P0.O.reach - 1) * 100; (d >= 0 ? out.win : out.lose).push(`Загальне охоплення ${d >= 0 ? 'зросло' : 'впало'} на ${sxF(Math.abs(d), 0)}% порівняно з попереднім періодом.`) }
+  const unfilled = S.pub.filter(p => !sxRecs(p, 'ig').length).length; if (unfilled) out.hyp.push(`Внести статистику для ${unfilled} ${unfilled === 1 ? 'поста' : 'постів'} без даних — інакше висновки неповні.`);
+  if (S.ad.length) {
+    const ref = sxRef(S.ad.map(x => x.m)), V = S.ad.map(x => ({ ...x, v: sxVerdict(x.m, ref) }));
+    V.filter(x => x.v.k === 'scale').forEach(x => out.win.push(`Реклама: «${sxTitle(x.p)}» — ${sxMoney(x.m.cpr)} за ${x.m.rtype.toLowerCase()}, варто масштабувати.`));
+    V.filter(x => x.v.k === 'off').forEach(x => out.lose.push(`Реклама: «${sxTitle(x.p)}» — ${x.v.s}`));
+    const A = S.A, br = sxAdBreak(A, {}); if (br.bad) out.hyp.push(`Реклама: підтягнути найслабшу ланку воронки — ${br.weak.map(w => w.toLowerCase()).join(', ')}.`);
+    if (A.freq >= 3) out.hyp.push('Запустити нові креативи: середня частота понад 3.');
+    const best = [...S.ad].filter(x => x.m.res >= 3).sort((a, b) => a.m.cpr - b.m.cpr)[0]; if (best && S.ad.length > 1) out.hyp.push(`Зробити 2–3 варіації креативу «${sxTitle(best.p)}» — він дає найдешевший результат.`);
   }
   return out;
 }
+const sxRef = l => { const p = k => { const v = l.filter(x => x[k] > 0); return v.length ? avg(v, x => x[k]) : 0 }; return { cpm: p('cpm'), cpc: p('cpc'), ctr: p('ctr'), cpr: p('cpr'), cr: p('cr') } };
 
-/* ---------- аналіз Meta Ads ---------- */
-function sxADAnalysis(list) {
-  const d = list.map(p => ({ p, m: sxADm(p) })).filter(x => x.m);
-  const out = { d, notes: [], tot: null };
-  if (!d.length) return out;
-  const T = { n: d.length, spend: sum(d, x => x.m.spend), imp: sum(d, x => x.m.imp), reach: sum(d, x => x.m.reach), clicks: sum(d, x => x.m.clicks), res: sum(d, x => x.m.res) };
-  T.cpm = T.imp ? T.spend / T.imp * 1000 : 0; T.cpc = T.clicks ? T.spend / T.clicks : 0; T.ctr = sxPct(T.clicks, T.imp); T.cpr = T.res ? T.spend / T.res : 0; T.freq = T.reach ? T.imp / T.reach : 0;
-  out.tot = T;
-  const wRes = d.filter(x => x.m.res > 0 && x.m.spend > 0);
-  if (wRes.length > 1) {
-    const s = [...wRes].sort((a, b) => a.m.cpr - b.m.cpr), b = s[0], w = s[s.length - 1];
-    out.notes.push({ t: 'g', s: `Найдешевший результат: «${sxTitle(b.p)}» — ${sxMoney(b.m.cpr)} за ${b.m.rtype.toLowerCase()}.` });
-    if (w.m.cpr > b.m.cpr * 1.5) out.notes.push({ t: 'w', s: `Найдорожчий: «${sxTitle(w.p)}» — ${sxMoney(w.m.cpr)}, у ${sxF(w.m.cpr / b.m.cpr)}× дорожче за найкращий. Перерозподіли бюджет на кращі креативи.` });
-  } else if (wRes.length === 1) out.notes.push({ t: 'i', s: `Вартість результату: ${sxMoney(wRes[0].m.cpr)} за ${wRes[0].m.rtype.toLowerCase()}.` });
-  if (T.imp) {
-    if (T.ctr < 0.8) out.notes.push({ t: 'w', s: `CTR ${sxF(T.ctr, 2)}% — нижче норми (~1%). Креатив або перший кадр не чіпляє, тестуй нові варіанти.` });
-    else if (T.ctr >= 1.5) out.notes.push({ t: 'g', s: `CTR ${sxF(T.ctr, 2)}% — вище ринку, креативи добре чіпляють.` });
-    else out.notes.push({ t: 'i', s: `CTR ${sxF(T.ctr, 2)}% — в межах норми.` });
+/* ---------- звіт ---------- */
+function sxReportText() {
+  const S = sxSnap(0), P0 = sxPer === 'all' ? null : sxSnap(1), O = S.O, A = S.A, G = sxGoal(), sc = sxGoalScale(), I = sxInsights(S, P0), r = sxRange(0);
+  const L = [], ch = (a, b) => b ? ` (${a >= b ? '+' : '−'}${sxF(Math.abs((a / b - 1) * 100), 0)}% до попер.)` : '';
+  L.push(`ЗВІТ SMM · ${r ? fmtDay(r[0]) + ' — ' + fmtDay(r[1]) : 'весь час'}`); L.push('Дані: найдовший внесений замір кожного поста (30 днів, якщо є, інакше 7).'); L.push('');
+  L.push('1. ПІДСУМОК');
+  const sb = sxSubs(); if (sb.length) { const la = sb[sb.length - 1], base = r ? [...sb].reverse().find(x => x.d < r[0]) || sb[0] : sb[0]; L.push(`• Підписники: ${sxInt(la.n)}${base !== la ? ` (${la.n - base.n >= 0 ? '+' : ''}${sxInt(la.n - base.n)} за період)` : ''}`) }
+  L.push(`• Опубліковано: ${O.posts} пост. · Охоплення: ${sxInt(O.reach)}${P0 ? ch(O.reach, P0.O.reach) : ''} · Сер. ER: ${sxF(O.er)}%`);
+  if (A) L.push(`• Реклама: ${sxMoney(A.spend)} → ${sxInt(A.res)} ${A.rtype.toLowerCase()} по ${A.cpr ? sxMoney(A.cpr) : '—'}${A.ql ? ` · якісних: ${sxInt(A.ql)} (${sxMoney(A.cpql)})` : ''}${A.romi != null ? ` · ROMI ${sxF(A.romi, 0)}%` : ''}`);
+  if (sc && Object.values(G).some(v => sxN(v))) {
+    L.push(''); L.push('2. ПЛАН / ФАКТ');
+    const row = (n, plan, fact, f, low) => { if (!sxN(plan)) return; const pl = low ? sxN(plan) : sxN(plan) * sc; L.push(`• ${n}: ${f(fact)} з ${f(pl)} — ${low ? (fact && fact <= pl ? 'в нормі' : 'вище цілі') : sxF(sxPct(fact, pl), 0) + '%'}`) };
+    const sub = sb.length && r ? (() => { const la = sb[sb.length - 1], b = [...sb].reverse().find(x => x.d < r[0]) || sb[0]; return la.n - b.n })() : 0;
+    row('Приріст підписників', G.subs, sub, sxInt); row('Охоплення', G.reach, O.reach, sxInt); row('Ліди', G.leads, A ? A.res : 0, sxInt); row('Бюджет', G.budget, A ? A.spend : 0, sxMoney); row('Ціна ліда', G.cpl, A ? A.cpr : 0, sxMoney, true);
+    if (sxN(G.er)) L.push(`• ER: ${sxF(O.er)}% при цілі ${sxF(sxN(G.er))}%`);
   }
-  d.filter(x => x.m.freq >= 3).forEach(x => out.notes.push({ t: 'w', s: `«${sxTitle(x.p)}»: частота ${sxF(x.m.freq)} — аудиторія втомлюється, онови креатив або розшир аудиторію.` }));
-  const hiCPM = d.filter(x => x.m.cpm > 0 && T.cpm > 0 && x.m.cpm > T.cpm * 1.5);
-  hiCPM.forEach(x => out.notes.push({ t: 'w', s: `«${sxTitle(x.p)}»: CPM ${sxMoney(x.m.cpm)} — у ${sxF(x.m.cpm / T.cpm)}× вище середнього, перевір аудиторію і плейсменти.` }));
-  const noRes = d.filter(x => x.m.spend > 0 && !x.m.res);
-  if (noRes.length) out.notes.push({ t: 'w', s: `Без результатів: ${noRes.map(x => '«' + sxTitle(x.p) + '»').join(', ')} — витрачено ${sxMoney(sum(noRes, x => x.m.spend))}.` });
-  return out;
-}
-
-/* ---------- розбір кожної метрики Meta Ads ---------- */
-const SX_STN = { g: 'Добре', n: 'Норма', w: 'Слабко', i: 'Інфо' };
-function sxRel(v, a, lowGood) {
-  if (!a || !v) return null;
-  const r = v / a;
-  if (lowGood) return r <= 0.8 ? 'g' : r >= 1.3 ? 'w' : 'n';
-  return r >= 1.2 ? 'g' : r <= 0.75 ? 'w' : 'n';
-}
-function sxADMetrics(m, ref, ctx = {}) {
-  const R = [], conv = m.clicks ? sxPct(m.res, m.clicks) : 0, rt = (m.rtype || 'Результати').toLowerCase();
-  const vsM = (v, a) => a && v ? ` Середнє по інших постах — ${sxMoney(a)}.` : '';
-  const vsP = (v, a, d = 2) => a && v ? ` Середнє по інших постах — ${sxF(a, d)}%.` : '';
-  const rg = (k, money, d = 2) => { const r = ctx.rng && ctx.rng[k]; if (!r || Math.abs(r.hi.v - r.lo.v) < 1e-9) return ''; const f = x => money ? sxMoney(x) : sxF(x, d) + '%'; return ` По постах: від ${f(r.lo.v)} («${sxTitle(r.lo.p)}») до ${f(r.hi.v)} («${sxTitle(r.hi.p)}»).` };
-  const noCmp = ctx.rng ? '' : 'Порівняння зʼявиться, коли буде більше постів з рекламою.';
-  // 1. Витрати
-  R.push({ k: 'Витрачено', v: sxMoney(m.spend), st: m.spend && !m.res ? 'w' : 'i',
-    t: (ctx.total && ctx.total > m.spend ? `${sxF(sxPct(m.spend, ctx.total), 0)}% рекламного бюджету періоду. ` : '') + (m.spend && !m.res ? 'Гроші витрачено без жодного результату — перевір ціль кампанії, аудиторію і посадку.' : m.res ? `На кожен результат пішло ${sxMoney(m.cpr)}.` : 'Внеси результати, щоб порахувати окупність.') });
-  // 2. Покази
-  if (m.imp) R.push({ k: 'Покази', v: sxInt(m.imp), st: 'i', t: `Скільки разів реклама з'явилась на екранах. ${m.reach ? `В середньому ${sxF(m.freq)} показу на людину.` : 'Внеси охоплення, щоб побачити частоту.'}` });
-  // 3. Охоплення
-  if (m.reach) R.push({ k: 'Охоплення', v: sxInt(m.reach), st: 'i', t: `Унікальні люди, які побачили рекламу.${ctx.org ? ` Органічне охоплення цього поста — ${sxInt(ctx.org)}, реклама додала в ${sxF(m.reach / ctx.org)}× більше людей.` : ''} ${m.res ? `На 1000 охоплених — ${sxF(m.res / m.reach * 1000)} ${rt}.` : ''}` });
-  // 4. Частота
-  if (m.freq) { const f = m.freq, st = f > 3.5 ? 'w' : f > 2.5 ? 'n' : f >= 1.3 ? 'g' : 'n';
-    R.push({ k: 'Частота', v: sxF(f), st, t: f > 3.5 ? 'Одні й ті самі люди бачать рекламу забагато разів — CTR падає, ціна росте. Онови креатив або розшир аудиторію.' : f > 2.5 ? 'На межі втоми аудиторії. Стеж за CTR: якщо падає — час міняти креатив.' : f >= 1.3 ? 'Оптимально: людина бачить рекламу 1–2 рази, цього достатньо, щоб запамʼятати.' : 'Кожен бачив рекламу ~1 раз. Аудиторія велика — є запас, щоб масштабувати бюджет.' }) }
-  // 5. CPM
-  if (m.cpm) { const st = sxRel(m.cpm, ref.cpm, true) || 'i';
-    R.push({ k: 'CPM', v: sxMoney(m.cpm), st, t: `Ціна 1000 показів — показує, наскільки «дорога» аудиторія.${vsM(m.cpm, ref.cpm)} ${st === 'w' ? 'Дорого: аудиторія завузька або висока конкуренція. Спробуй ширшу аудиторію, Advantage+ плейсменти або інший час запуску.' : st === 'g' ? 'Дешеві покази — аудиторія доступна, добре для масштабування.' : st === 'n' ? 'Ціна показів у межах звичного.' : noCmp}${rg('cpm', 1)}` }) }
-  // 6. Кліки
-  if (m.imp) R.push({ k: 'Кліки', v: sxInt(m.clicks), st: m.clicks ? 'i' : 'w', t: m.clicks ? `${sxF(m.clicks / m.imp * 1000)} кліків на 1000 показів.` : 'Жодного кліку — креатив не викликає бажання дізнатись більше.' });
-  // 7. CTR
-  if (m.imp) { const c = m.ctr, st = c < 0.8 ? 'w' : c >= 1.5 ? 'g' : 'n';
-    R.push({ k: 'CTR', v: sxF(c, 2) + '%', st, t: `Частка тих, хто клікнув після показу. Норма для Meta — близько 1%.${vsP(c, ref.ctr)} ${st === 'w' ? 'Креатив не чіпляє: посиль перші 1–2 секунди, обкладинку, оффер у першому рядку і чіткий заклик до дії.' : st === 'g' ? 'Креатив добре чіпляє — використай цей підхід в інших оголошеннях.' : 'Нормальний рівень, можна тестувати нові хуки, щоб підняти.'}${rg('ctr', 0)}` }) }
-  // 8. CPC
-  if (m.cpc) { const st = sxRel(m.cpc, ref.cpc, true) || (m.ctr >= 1.5 ? 'g' : m.ctr < 0.8 ? 'w' : 'i');
-    const why = st === 'w' ? (m.ctr < 0.8 ? 'Причина — низький CTR: людям не цікаво клікати.' : ref.cpm && m.cpm > ref.cpm * 1.2 ? 'Причина — дорогі покази (CPM), а не креатив.' : 'Перевір і CTR, і CPM — один з них тягне ціну вгору.') : '';
-    R.push({ k: 'CPC', v: sxMoney(m.cpc), st, t: `Ціна одного кліку = CPM ÷ (CTR × 10).${vsM(m.cpc, ref.cpc)} ${st === 'g' ? 'Дешеві кліки — добре поєднання ціни показів і креативу.' : st === 'w' ? 'Дорогі кліки. ' + why : 'В межах звичного.'}${rg('cpc', 1)}` }) }
-  // 9. Конверсія
-  if (m.clicks) { const st = conv < 5 ? 'w' : conv >= 15 ? 'g' : 'n';
-    R.push({ k: 'Конверсія', v: sxF(conv) + '%', st, t: `Частка кліків, що перетворились на ${rt}.${vsP(conv, ref.conv, 1)} ${st === 'w' ? 'Люди клікають, але не доходять до дії — проблема після кліку: посадка, оффер, форма або швидкість відповіді в директ.' : st === 'g' ? 'Сильна конверсія — оффер і посадка працюють, вузьке місце (якщо є) вище у воронці.' : 'Нормально. Покращити можна швидшою відповіддю і простішим першим кроком.'}${rg('conv', 0, 1)}` }) }
-  // 10. Результати
-  R.push({ k: m.rtype || 'Результати', v: sxInt(m.res), st: m.res ? 'i' : 'w', t: m.res ? `Скільки цільових дій принесла реклама.${m.reach ? ` Це ${sxF(m.res / m.reach * 1000)} на 1000 охоплених.` : ''}` : 'Результатів немає — перевір, чи правильно налаштована ціль і подія.' });
-  // 11. Ціна результату
-  if (m.cpr) { const st = sxRel(m.cpr, ref.cpr, true) || 'i';
-    R.push({ k: 'Ціна результату', v: sxMoney(m.cpr), st, t: `Головна метрика окупності = CPC ÷ конверсія.${vsM(m.cpr, ref.cpr)} ${st === 'w' ? 'Дорожче за інші пости — переведи бюджет на кращі креативи або виправ найслабшу ланку нижче.' : st === 'g' ? 'Один з найдешевших результатів — цей креатив варто масштабувати.' : st === 'n' ? 'На рівні інших постів.' : noCmp}${rg('cpr', 1)}` }) }
-  // вузьке місце воронки
-  const chain = [['Покази (CPM)', R.find(r => r.k === 'CPM')], ['Інтерес (CTR)', R.find(r => r.k === 'CTR')], ['Дія після кліку (конверсія)', R.find(r => r.k === 'Конверсія')], ['Втома аудиторії (частота)', R.find(r => r.k === 'Частота')]];
-  const bad = chain.filter(([, r]) => r && r.st === 'w');
-  const sum = bad.length ? `Головне вузьке місце: ${bad[0][0]}. ${bad[0][1].t.split('. ').slice(-1)[0]}` + (bad.length > 1 ? ` Також підтягнути: ${bad.slice(1).map(b => b[0].toLowerCase()).join(', ')}.` : '')
-    : R.some(r => r.st === 'g') ? 'Воронка збалансована: слабких ланок немає. Можна поступово збільшувати бюджет на цей креатив.' : ctx.rng ? 'Загалом критичних проблем немає. Відкрий окремі пости, щоб побачити, які креативи тягнуть показники вниз.' : 'Явних проблем немає. Додай дані по інших постах, щоб зʼявились порівняння.';
-  return { rows: R, sum, bad: !!bad.length };
-}
-const sxMetricsBox = (X, title) => `<div class="box sxm"><h2>${title}</h2><p class="sxsum ${X.bad ? 'w' : 'g'}">${esc(X.sum)}</p>${X.rows.map(r => `<div class="sxr"><div class="sxrh"><span>${esc(r.k)}</span><b>${esc(r.v)}</b><em class="b${r.st}">${SX_STN[r.st]}</em></div><p>${esc(r.t.trim())}</p></div>`).join('')}</div>`;
-function sxRngOf(d) {
-  if (d.length < 2) return null;
-  const o = {}; for (const k of ['cpm', 'cpc', 'ctr', 'cpr', 'conv']) {
-    const l = d.map(x => ({ p: x.p, v: k === 'conv' ? (x.m.clicks ? sxPct(x.m.res, x.m.clicks) : 0) : x.m[k] })).filter(x => x.v > 0).sort((a, b) => a.v - b.v);
-    if (l.length > 1) o[k] = { lo: l[0], hi: l[l.length - 1] } }
-  return o;
-}
-function sxRefOf(list) {
-  const p = k => { const v = list.filter(x => x[k] > 0); return v.length ? avg(v, x => x[k]) : 0 };
-  return { cpm: p('cpm'), cpc: p('cpc'), ctr: p('ctr'), cpr: p('cpr'), conv: (() => { const v = list.filter(x => x.clicks > 0); return v.length ? avg(v, x => sxPct(x.res, x.clicks)) : 0 })() };
-}
-
-/* ---------- чекер підписників ---------- */
-let sxSubDel = null;
-const sxSubs = () => [...(settings.subs || [])].filter(x => x && x.d && x.n >= 0).sort((a, b) => a.d.localeCompare(b.d) || (a.at || 0) - (b.at || 0));
-function sxSubsBox() {
-  const l = sxSubs(), last = l[l.length - 1], prev = l[l.length - 2];
-  const dl = (a, b) => { const d = a - b; return `<span class="sxd ${d > 0 ? 'p' : d < 0 ? 'm' : 'z'}">${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d).toLocaleString('uk')}</span>` };
-  let per = '';
-  if (last && sxPer !== 'all') { const from = addD(today(), -(+sxPer)); const base = [...l].reverse().find(x => x.d <= from) || l[0]; if (base !== last) per = `<span class="sxsp">${dl(last.n, base.n)} за ${sxPerName().replace('останні ', '')}</span>` }
-  else if (last && l.length > 1) per = `<span class="sxsp">${dl(last.n, l[0].n)} за весь час</span>`;
-  const pts = l.slice(-30), mn = Math.min(...pts.map(x => x.n)), mx = Math.max(...pts.map(x => x.n));
-  const spark = pts.length > 1 ? `<svg class="sxspark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="${pts.map((x, i) => `${(i / (pts.length - 1) * 120).toFixed(1)},${(mx === mn ? 18 : 32 - (x.n - mn) / (mx - mn) * 28).toFixed(1)}`).join(' ')}"/></svg>` : '';
-  const hist = [...l].reverse().slice(0, 8).map((x, i, a) => { const pr = l[l.length - 2 - i]; const key = x.d + '|' + x.n + '|' + (x.at || 0);
-    return `<span class="sxh">${esc(fmtDay(x.d))} · <b>${x.n.toLocaleString('uk')}</b>${pr ? ' ' + dl(x.n, pr.n) : ''}<button data-sxsubdel="${esc(key)}" title="Видалити запис" aria-label="Видалити запис">${sxSubDel === key ? 'точно?' : '×'}</button></span>` }).join('');
-  return `<div class="box sxsub"><div class="sxst"><div><small>Підписники Instagram</small><b>${last ? last.n.toLocaleString('uk') : '—'}</b>
-  <div class="sxdl">${last && prev ? dl(last.n, prev.n) + ' з ' + esc(fmtDay(prev.d)) : last ? 'перший запис' : 'додай поточну кількість'}${per}</div></div>${spark}</div>
-  <form class="sxsf" data-sxsub><input type="date" name="d" value="${today()}" max="${today()}" aria-label="Дата"><input type="number" name="n" min="0" inputmode="numeric" placeholder="Кількість зараз" aria-label="Кількість підписників" required><button class="btn cta">Додати</button></form>
-  ${hist ? `<div class="sxhl">${hist}</div>` : '<p class="note">Раз на день або тиждень вписуй загальну кількість з профілю — програма сама покаже +/− від минулого разу.</p>'}</div>`;
-}
-async function sxSaveSubs(list) { settings = { ...settings, subs: list }; render(); if (db) try { await db.doc('settings/main').set(settings) } catch (_) { toast('Не збереглось') } }
-
-/* ---------- текстовий звіт ---------- */
-function sxReport() {
-  const l = sxPosts().filter(sxInPer), I = sxIGAnalysis(l), A = sxADAnalysis(l);
-  const L = [];
-  L.push(`ЗВІТ ПО КОНТЕНТУ — ${sxPerName()}`);
-  L.push(`Сформовано: ${fmtDay(today())} ${new Date().getFullYear()}`);
-  L.push(`Дані: ${sxBasis === 'last' ? 'останні внесені' : SX_TAG[sxBasis].toLowerCase() + ' після публікації'}`);
-  L.push(`Публікацій у періоді: ${l.length} (з даними Instagram: ${I.d.length}, з рекламою: ${A.d.length})`);
-  { const sl = sxSubs(), la = sl[sl.length - 1]; if (la) { const from = sxPer === 'all' ? '0' : addD(today(), -(+sxPer)); const b = [...sl].reverse().find(x => x.d <= from) || sl[0]; L.push(`Підписники: ${la.n.toLocaleString('uk')} (станом на ${fmtDay(la.d)})${b !== la ? `, зміна за період: ${la.n - b.n >= 0 ? '+' : ''}${(la.n - b.n).toLocaleString('uk')}` : ''}`) } }
-  L.push('');
-  L.push('INSTAGRAM');
-  if (I.tot) {
-    const T = I.tot;
-    L.push(`• Охоплення: ${sxInt(T.reach)} (в середньому ${sxInt(T.avgReach)} на пост)`);
-    if (T.views) L.push(`• Перегляди: ${sxInt(T.views)}`);
-    L.push(`• Взаємодії: ${sxInt(T.inter)} · середній ER ${sxF(T.avgER)}%`);
-    L.push(`• Збереження: ${sxInt(T.saves)} · поширення: ${sxInt(T.shares)} · нові підписки: ${sxInt(T.follows)}`);
-    const top = [...I.d].filter(x => x.m.reach).sort((a, b) => b.m.reach - a.m.reach).slice(0, 3);
-    if (top.length) { L.push(''); L.push('Топ публікацій за охопленням:'); top.forEach((x, i) => L.push(`${i + 1}. ${sxTitle(x.p)} (${sxDate(x.p)}) — ${sxInt(x.m.reach)} охоплення, ER ${sxF(x.m.er)}%`)) }
-    if (I.notes.length) { L.push(''); L.push('Висновки:'); I.notes.forEach(n => L.push('— ' + n.s)) }
-  } else L.push('Даних ще немає.');
-  L.push('');
-  L.push('META ADS');
-  if (A.tot) {
-    const T = A.tot;
-    L.push(`• Витрачено: ${sxMoney(T.spend)} на ${T.n} ${T.n === 1 ? 'пост' : 'пости'}`);
-    L.push(`• Покази: ${sxInt(T.imp)} · охоплення: ${sxInt(T.reach)}${T.freq ? ' · частота ' + sxF(T.freq) : ''}`);
-    L.push(`• Кліки: ${sxInt(T.clicks)} · CTR ${sxF(T.ctr, 2)}% · CPC ${T.cpc ? sxMoney(T.cpc) : '—'} · CPM ${T.cpm ? sxMoney(T.cpm) : '—'}`);
-    L.push(`• Результати: ${sxInt(T.res)}${T.cpr ? ' · ціна результату ' + sxMoney(T.cpr) : ''}`);
-    if (A.notes.length) { L.push(''); L.push('Висновки:'); A.notes.forEach(n => L.push('— ' + n.s)) }
-    const X = sxADMetrics({ ...T, rtype: (A.d[0] && A.d[0].m.rtype) || 'Результати' }, {}, { rng: sxRngOf(A.d) });
-    L.push(''); L.push('Розбір метрик:'); X.rows.forEach(r => L.push(`• ${r.k}: ${r.v} — ${SX_STN[r.st].toLowerCase()}. ${r.t.trim()}`)); L.push(''); L.push(X.sum);
-    A.d.forEach(x => { const Y = sxADMetrics(x.m, sxRefOf(A.d.filter(y => y !== x).map(y => y.m)), {}); L.push(''); L.push(`«${sxTitle(x.p)}»: ${sxMoney(x.m.spend)} · CTR ${sxF(x.m.ctr, 2)}% · CPC ${x.m.cpc ? sxMoney(x.m.cpc) : '—'} · CPM ${x.m.cpm ? sxMoney(x.m.cpm) : '—'} · ${x.m.cpr ? sxMoney(x.m.cpr) + ' за результат' : 'без результатів'}`); L.push('  ' + Y.sum) });
-  } else L.push('Даних ще немає.');
-  const miss = l.filter(p => sxOut(p) && !sxIGm(p));
-  if (miss.length) { L.push(''); L.push(`Без даних Instagram (${miss.length}): ${miss.map(sxTitle).join(', ')}`) }
+  L.push(''); L.push('3. ОРГАНІКА');
+  if (S.ig.length) { L.push(`• Збереження: ${sxInt(O.saves)} · Поширення: ${sxInt(O.shares)} · Підписки з постів: ${sxInt(O.follows)} · Відвідування профілю: ${sxInt(O.visits)}`);
+    L.push('Топ-3 за охопленням:'); [...S.ig].filter(x => x.m.reach).sort((a, b) => b.m.reach - a.m.reach).slice(0, 3).forEach((x, i) => L.push(`  ${i + 1}. ${sxTitle(x.p)} (${x.p.type || '—'}${x.p.rubric ? ', ' + x.p.rubric : ''}) — ${sxInt(x.m.reach)}, ER ${sxF(x.m.er)}%`)) }
+  else L.push('Даних ще немає.');
+  L.push(''); L.push('4. РЕКЛАМА');
+  if (A) { L.push(`• Покази ${sxInt(A.imp)} · охоплення ${sxInt(A.reach)} · частота ${sxF(A.freq)} · CPM ${A.cpm ? sxMoney(A.cpm) : '—'}`); L.push(`• Кліки ${sxInt(A.clicks)} · CTR ${sxF(A.ctr, 2)}% · CPC ${A.cpc ? sxMoney(A.cpc) : '—'} · конверсія ${sxF(A.cr)}%`);
+    const ref = sxRef(S.ad.map(x => x.m)); L.push('По креативах:'); S.ad.forEach(x => { const v = sxVerdict(x.m, ref); L.push(`  • ${sxTitle(x.p)}: ${sxMoney(x.m.spend)} → ${sxInt(x.m.res)} по ${x.m.cpr ? sxMoney(x.m.cpr) : '—'}, CTR ${sxF(x.m.ctr, 2)}% — ${v.t.toUpperCase()}`) });
+    L.push(sxAdBreak(A, {}).sum) }
+  else L.push('Реклами в періоді не внесено.');
+  L.push(''); L.push('5. ЩО СПРАЦЮВАЛО'); (I.win.length ? I.win : ['—']).forEach(t => L.push('+ ' + t));
+  L.push(''); L.push('6. ЩО НЕ СПРАЦЮВАЛО'); (I.lose.length ? I.lose : ['—']).forEach(t => L.push('− ' + t));
+  L.push(''); L.push('7. ГІПОТЕЗИ НА НАСТУПНИЙ ПЕРІОД'); (I.hyp.length ? I.hyp : ['—']).forEach((t, i) => L.push(`${i + 1}. ${t}`));
+  const note = (settings.notes || {})[sxPer]; if (note && note.trim()) { L.push(''); L.push('8. КОМЕНТАР СПЕЦІАЛІСТА'); L.push(note.trim()) }
   return L.join('\n');
 }
 
-/* ---------- рендер ---------- */
-const sxNoteH = n => `<li class="sxn ${n.t}">${esc(n.s)}</li>`;
+/* ---------- підписники ---------- */
+let sxSubDel = null;
+const sxSubs = () => [...(settings.subs || [])].filter(x => x && x.d && x.n >= 0).sort((a, b) => a.d.localeCompare(b.d) || (a.at || 0) - (b.at || 0));
+async function sxSetSettings(patch, msg) { settings = { ...settings, ...patch }; render(); if (db) try { await db.doc('settings/main').set(settings); if (msg) toast(msg) } catch (_) { toast('Не збереглось') } }
+function sxSubsBox() {
+  const l = sxSubs(), last = l[l.length - 1], prev = l[l.length - 2], r = sxRange(0);
+  const dl = (a, b) => { const d = a - b; return `<span class="sxd ${d > 0 ? 'p' : d < 0 ? 'm' : 'z'}">${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d).toLocaleString('uk')}</span>` };
+  let per = ''; if (last && l.length > 1) { const base = r ? [...l].reverse().find(x => x.d < r[0]) || l[0] : l[0]; if (base !== last) per = `<span class="sxsp">${dl(last.n, base.n)} ${r ? 'за ' + sxPerName().replace('останні ', '') : 'за весь час'}</span>` }
+  const pts = l.slice(-30), mn = Math.min(...pts.map(x => x.n)), mx = Math.max(...pts.map(x => x.n));
+  const spark = pts.length > 1 ? `<svg class="sxspark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="${pts.map((x, i) => `${(i / (pts.length - 1) * 120).toFixed(1)},${(mx === mn ? 18 : 32 - (x.n - mn) / (mx - mn) * 28).toFixed(1)}`).join(' ')}"/></svg>` : '';
+  const hist = [...l].reverse().slice(0, 6).map((x, i) => { const pr = l[l.length - 2 - i], key = x.d + '|' + x.n + '|' + (x.at || 0);
+    return `<span class="sxh">${esc(fmtDay(x.d))} · <b>${x.n.toLocaleString('uk')}</b>${pr ? ' ' + dl(x.n, pr.n) : ''}<button data-sxsubdel="${esc(key)}" aria-label="Видалити запис">${sxSubDel === key ? 'точно?' : '×'}</button></span>` }).join('');
+  return `<div class="box sxsub"><div class="sxst"><div><small>Підписники Instagram</small><b>${last ? last.n.toLocaleString('uk') : '—'}</b><div class="sxdl">${last && prev ? dl(last.n, prev.n) + ' з ' + esc(fmtDay(prev.d)) : last ? 'перший запис' : 'впиши поточну кількість з профілю'}${per}</div></div>${spark}</div>
+  <form class="sxsf" data-sxsub><input type="date" name="d" value="${today()}" max="${today()}" aria-label="Дата"><input type="number" name="n" min="0" inputmode="numeric" placeholder="Кількість зараз" required aria-label="Кількість підписників"><button class="btn cta">Додати</button></form>${hist ? `<div class="sxhl">${hist}</div>` : ''}</div>`;
+}
+
+/* ---------- UI ---------- */
+let sxSel = { ig: '7', ads: '7' }, sxEdit = null, sxDelArm = null, sxSort = { ig: 'date', ads: 'date' }, sxGoalsOpen = false, sxRubF = '';
 const sxTile = (k, v, sub, ac) => `<div class="tile${ac ? ' ac' : ''}"><small>${k}</small><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
+const sxNote = (t, s) => `<li class="sxn ${t}">${esc(s)}</li>`;
 function sxHead() {
-  return `<div class="sxbar"><div class="seg sxtabs">${[['ig', 'Instagram'], ['ads', 'Meta Ads'], ['rep', 'Звіт']].map(([k, n]) => `<button data-sxtab="${k}" aria-pressed="${sxTab === k}">${n}</button>`).join('')}</div>
-  ${sxTab !== 'rep' ? `<div class="seg sm sxbs">${[['last', 'Останні'], ...(sxTab === 'ads' ? [['1', '1 день']] : []), ['7', '7 днів'], ['30', '30 днів']].map(([k, n]) => `<button data-sxbasis="${k}" aria-pressed="${(sxTab !== 'ads' && sxBasis === '1' ? 'last' : sxBasis) === k}">${n}</button>`).join('')}</div>` : ''}
+  const tabs = [['ov', 'Огляд'], ['ig', 'Контент'], ['ads', 'Реклама'], ['rep', 'Звіт']];
+  return `<div class="sxbar"><div class="seg sxtabs">${tabs.map(([k, n]) => `<button data-sxtab="${k}" aria-pressed="${sxTab === k}">${n}</button>`).join('')}</div>
   <div class="seg sm sxper">${[['7', '7 днів'], ['30', '30 днів'], ['90', '90 днів'], ['all', 'Усі']].map(([k, n]) => `<button data-sxper="${k}" aria-pressed="${sxPer === k}">${n}</button>`).join('')}</div></div>`;
 }
-function sxCard(p, i) {
-  const out = sxOut(p), kd = sxTab === 'ads' ? 'ads' : 'ig', rec = sxPick(p, kd), m = kd === 'ads' ? sxADm(p, rec) : sxIGm(p, rec), nr = sxRecs(p, kd).filter(sxHas).length;
-  const what = sxBasis === 'last' || !SX_SLOTS[kd].includes(sxBasis) ? (kd === 'ads' ? 'дані реклами' : 'дані з Instagram') : 'дані «' + SX_TAG[sxBasis].toLowerCase() + '»';
-  let nums;
-  if (sxTab === 'ads') nums = m ? `<span><b>${sxMoney(m.spend)}</b>витрачено</span><span><b>${sxInt(m.res)}</b>${esc(m.rtype.toLowerCase())}</span><span><b>${m.cpr ? sxMoney(m.cpr) : '—'}</b>за результат</span>` : `<span class="add">＋ Додати ${what}</span>`;
-  else nums = m ? `<span><b>${sxInt(m.reach)}</b>охоплення</span><span><b>${sxF(m.er)}%</b>ER</span><span><b>${sxInt(m.saves)}</b>збереж.</span>` : `<span class="add">＋ Додати ${what}</span>`;
-  return `<button class="sxc" data-sxo="${esc(p.id)}" style="animation-delay:${Math.min(i, 14) * 30}ms">${thumb(p)}<span class="sxb"><span class="t">${esc(sxTitle(p))}</span>
-  <span class="meta">${tags(p)}${p.type ? `<span>${esc(p.type)}</span>` : ''}<span>${esc(sxDate(p))}</span>${out ? '' : '<span class="pl">заплановано</span>'}${m && rec ? `<span class="sxtag">${SX_TAG[rec.k].toLowerCase()}${nr > 1 ? ' · є ' + sxRecs(p, kd).filter(sxHas).map(r => r.k === '1' ? '1д' : r.k + 'д').join(', ') : ''}</span>` : ''}</span>
-  <span class="sxnums">${nums}</span></span></button>`;
+function sxGoalsBox(S) {
+  const G = sxGoal(), sc = sxGoalScale(), r = sxRange(0), sb = sxSubs();
+  const subD = sb.length && r ? (() => { const la = sb[sb.length - 1], b = [...sb].reverse().find(x => x.d < r[0]) || sb[0]; return la.n - b.n })() : null;
+  const rows = [['subs', 'Приріст підписників', subD, sxInt], ['reach', 'Охоплення', S.O.reach, sxInt], ['leads', 'Ліди з реклами', S.A ? S.A.res : 0, sxInt], ['budget', 'Рекламний бюджет', S.A ? S.A.spend : 0, sxMoney]];
+  const set = Object.values(G).some(v => sxN(v));
+  const bars = sc ? rows.filter(([k]) => sxN(G[k])).map(([k, n, fact, f]) => { const plan = sxN(G[k]) * sc, pc = fact == null ? 0 : sxPct(fact, plan), bud = k === 'budget';
+    return `<div class="sxgb"><div><span>${n}</span><b>${fact == null ? '—' : f(fact)} <small>/ ${f(plan)}</small></b></div><i><em class="${bud ? (pc > 105 ? 'w' : 'g') : pc >= 100 ? 'g' : pc >= 70 ? 'n' : 'w'}" style="width:${Math.min(100, pc)}%"></em></i><small>${sxF(pc, 0)}%${bud ? ' бюджету' : ' плану'}</small></div>` }).join('') : '';
+  const kp = sc ? [sxN(G.er) ? `<div class="sxgk ${S.O.er >= sxN(G.er) ? 'g' : 'w'}"><span>ER</span><b>${sxF(S.O.er)}%</b><small>ціль ${sxF(sxN(G.er))}%</small></div>` : '', sxN(G.cpl) && S.A && S.A.cpr ? `<div class="sxgk ${S.A.cpr <= sxN(G.cpl) ? 'g' : 'w'}"><span>Ціна ліда</span><b>${sxMoney(S.A.cpr)}</b><small>ціль ${sxMoney(sxN(G.cpl))}</small></div>` : ''].join('') : '';
+  const form = `<form class="sxgf" data-sxgoals><p class="note">Цілі на місяць. Для 7 і 90 днів план перераховується пропорційно.</p><div class="sxg">${[['subs', 'Приріст підписників'], ['reach', 'Охоплення'], ['er', 'ER, %'], ['leads', 'Ліди'], ['cpl', 'Цільова ціна ліда, ₴'], ['budget', 'Бюджет на рекламу, ₴']].map(([k, n]) => `<label class="fl"><span>${n}</span><input type="number" min="0" step="any" name="${k}" value="${sxN(G[k]) || ''}" placeholder="—"></label>`).join('')}</div><div class="mini"><button class="btn cta">Зберегти цілі</button><button class="btn" type="button" data-sxgoalx>Скасувати</button></div></form>`;
+  return `<div class="box sxgoals"><div class="ph"><h2 style="margin:0">План / факт${sc ? '' : ''}</h2><button class="btn" data-sxgoalo>${set ? '✎ Цілі' : '＋ Задати цілі'}</button></div>
+  ${sxGoalsOpen ? form : !set ? '<p class="note">Задай місячні цілі (підписники, охоплення, ліди, ціна ліда, бюджет) — тут буде видно виконання плану.</p>' : !sc ? '<p class="note">Для «Усі» план не рахується — вибери 7, 30 або 90 днів.</p>' : `<div class="sxgbs">${bars}</div>${kp ? `<div class="sxgks">${kp}</div>` : ''}`}</div>`;
 }
-function sxList(l) {
-  if (!l.length) return `<div class="empty">За ${sxPerName()} опублікованих постів немає. Сюди автоматично потрапляє все, що пройшло погодження і стоїть у «Публікації».</div>`;
-  return `<div class="sxl">${l.map(sxCard).join('')}</div>`;
+function sxOverview() {
+  const S = sxSnap(0), P0 = sxPer === 'all' ? null : sxSnap(1), O = S.O, A = S.A, Q = P0 && P0.O, QA = P0 && P0.A, I = sxInsights(S, P0);
+  const org = `<h2 class="sech">Органіка</h2><div class="tiles six">${sxTile('Охоплення', sxInt(O.reach), Q ? sxDelta(O.reach, Q.reach) : '', 1)}${sxTile('Сер. охоплення поста', sxInt(O.avgReach), Q ? sxDelta(O.avgReach, Q.avgReach) : '')}${sxTile('ER', sxF(O.er) + '%', Q ? sxDelta(O.er, Q.er) : 'взаємодії / охоплення')}${sxTile('Збереження + поширення', sxInt(O.saves + O.shares), O.reach ? sxF(sxPct(O.saves + O.shares, O.reach)) + '% від охоплення' : '')}${sxTile('Підписки з постів', sxInt(O.follows), Q ? sxDelta(O.follows, Q.follows) : '')}${sxTile('Публікацій', O.posts, O.posts > O.withData ? `${O.posts - O.withData} без даних` : (Q ? sxDelta(O.posts, Q.posts) : ''))}</div>`;
+  const ads = A ? `<h2 class="sech">Реклама</h2><div class="tiles six">${sxTile('Витрачено', sxMoney(A.spend), QA ? sxDelta(A.spend, QA.spend) : '', 1)}${sxTile(A.rtype, sxInt(A.res), QA ? sxDelta(A.res, QA.res) : '')}${sxTile('Ціна результату', A.cpr ? sxMoney(A.cpr) : '—', QA ? sxDelta(A.cpr, QA.cpr, true) : '')}${sxTile('CTR', sxF(A.ctr, 2) + '%', QA ? sxDelta(A.ctr, QA.ctr) : '')}${sxTile('CPM', A.cpm ? sxMoney(A.cpm) : '—', QA ? sxDelta(A.cpm, QA.cpm, true) : '')}${A.romi != null ? sxTile('ROMI', sxF(A.romi, 0) + '%', `дохід ${sxMoney(A.rev)}`) : A.ql ? sxTile('Якісні ліди', sxInt(A.ql), sxMoney(A.cpql) + ' за 1') : sxTile('Частота', sxF(A.freq), '')}</div>` : '';
+  const ins = (S.ig.length || S.ad.length) ? `<div class="box sxa"><h2>Висновки за період</h2><div class="sxi3"><div><h3>Що спрацювало</h3><ul>${I.win.map(t => sxNote('g', t)).join('') || '<li class="sxn i">—</li>'}</ul></div><div><h3>Що не спрацювало</h3><ul>${I.lose.map(t => sxNote('w', t)).join('') || '<li class="sxn i">—</li>'}</ul></div><div><h3>Гіпотези на далі</h3><ul>${I.hyp.map(t => sxNote('i', t)).join('') || '<li class="sxn i">—</li>'}</ul></div></div></div>`
+    : `<div class="empty">Відкрий «Контент» і внеси цифри по постах — тут зʼявляться KPI, порівняння з попереднім періодом і висновки.</div>`;
+  return sxSubsBox() + sxGoalsBox(S) + org + ads + ins;
 }
-function sxIGView(l) {
-  const I = sxIGAnalysis(l), T = I.tot;
-  const tiles = T ? `<div class="tiles six">${sxTile('Охоплення', sxInt(T.reach), `сер. ${sxInt(T.avgReach)} на пост`, 1)}${sxTile('Середній ER', sxF(T.avgER) + '%', 'взаємодії / охоплення')}${sxTile('Взаємодії', sxInt(T.inter), '')}${sxTile('Збереження', sxInt(T.saves), '')}${sxTile('Поширення', sxInt(T.shares), '')}${sxTile('Нові підписки', sxInt(T.follows), '')}</div>` : '';
-  const ana = T ? `<div class="box sxa"><h2>Автоматичний аналіз</h2><ul>${I.notes.map(sxNoteH).join('')}</ul>${I.types && I.types.length > 1 ? `<div class="sxty">${I.types.map(t => `<div><span>${esc(t.k)}</span><i style="--w:${Math.max(6, t.r / I.types[0].r * 100)}%"></i><b>${sxInt(t.r)}</b></div>`).join('')}<small>середнє охоплення за форматом</small></div>` : ''}</div>`
-    : `<div class="empty">Відкрий будь-який пост нижче й внеси цифри з Instagram — тут з'являться підсумки й аналіз.</div>`;
-  const miss = l.filter(p => sxOut(p) && !sxIGm(p)).length;
-  return tiles + ana + `<h2 class="sech">Публікації <em class="cnt2">${l.length}</em>${miss ? `<small class="sxmiss">${miss} без даних</small>` : ''}</h2>` + sxList(l);
+function sxContent() {
+  const S = sxSnap(0), rubs = [...new Set(S.l.map(p => p.rubric).filter(Boolean))];
+  let rows = S.l.map(p => ({ p, rec: sxPick(p, 'ig') })).map(x => ({ ...x, m: sxIGm(x.rec, x.p) }));
+  if (sxRubF) rows = rows.filter(x => (x.p.rubric || '—') === sxRubF);
+  const k = sxSort.ig, val = x => x.m ? (k === 'reach' ? x.m.reach : k === 'er' ? x.m.er : k === 'deep' ? x.m.deep : k === 'follows' ? x.m.follows : 0) : -1;
+  if (k !== 'date') rows.sort((a, b) => val(b) - val(a));
+  const avgR = S.O.avgReach;
+  const lv = (v, lo, hi) => v >= hi ? 'g' : v < lo ? 'w' : '';
+  const tbl = rows.length ? `<div class="sxtw"><table class="sxt"><thead><tr><th>Пост</th>${[['reach', 'Охоплення'], ['er', 'ER'], ['deep', 'Збер.+пошир.'], ['follows', 'Підписки']].map(([c, n]) => `<th><button data-sxsort="${c}" class="${k === c ? 'on' : ''}">${n}${k === c ? ' ↓' : ''}</button></th>`).join('')}<th>Замір</th></tr></thead><tbody>
+    ${rows.map(x => `<tr data-sxo="${esc(x.p.id)}"><td><div class="sxtp">${thumb(x.p)}<span><b>${esc(sxTitle(x.p))}</b><small>${esc(sxDate(x.p))}${x.p.type ? ' · ' + esc(x.p.type) : ''}${x.p.rubric ? ' · ' + esc(x.p.rubric) : ''}</small></span></div></td>
+    ${x.m ? `<td class="${x.m.reach >= avgR * 1.3 ? 'g' : x.m.reach <= avgR * 0.6 ? 'w' : ''}">${sxInt(x.m.reach)}</td><td class="${lv(x.m.er, 1, 3)}">${sxF(x.m.er)}%</td><td class="${lv(x.m.deep, 0.5, 1.5)}">${sxF(x.m.deep)}%</td><td>${sxInt(x.m.follows)}</td><td><span class="sxtag">${x.rec.k === '30' ? '30 дн' : '7 дн'}</span></td>`
+      : `<td colspan="5" class="sxadd1">${sxOut(x.p) ? '＋ Внести статистику' : 'Ще не вийшов'}</td>`}</tr>`).join('')}</tbody></table></div>` : `<div class="empty">За ${sxPerName()} опублікованих постів немає. Сюди автоматично потрапляє все, що пройшло погодження і стоїть у «Публікації».</div>`;
+  const grp = (f) => { const g = {}; S.ig.filter(x => x.m.reach).forEach(x => { const kk = f(x.p) || '—'; (g[kk] = g[kk] || []).push(x) }); return Object.entries(g).map(([kk, l]) => ({ k: kk, n: l.length, r: avg(l, x => x.m.reach), e: avg(l, x => x.m.er), d: avg(l, x => x.m.deep) })).sort((a, b) => b.r - a.r) };
+  const bars = (t, G) => G.length > 1 ? `<div class="box sxbars"><h2>${t}</h2>${G.map(g => `<div class="sxbr"><span>${esc(g.k)} <small>${g.n}</small></span><i style="--w:${Math.max(4, g.r / G[0].r * 100)}%"></i><b>${sxInt(g.r)}</b><em>ER ${sxF(g.e)}%</em></div>`).join('')}<p class="note">Середнє охоплення поста й ER за групою.</p></div>` : '';
+  const filt = rubs.length ? `<div class="sxchips"><button data-sxrub="" aria-pressed="${!sxRubF}">Усі рубрики</button>${[...rubs, '—'].map(r => `<button data-sxrub="${esc(r)}" aria-pressed="${sxRubF === r}">${r === '—' ? 'Без рубрики' : esc(r)}</button>`).join('')}</div>` : '';
+  return `<p class="hint sxhint">Дані — найдовший внесений замір поста (30 днів, якщо є, інакше 7). Зелене — сильніше за норму, червоне — слабше.</p>` + filt + tbl + `<div class="sxcols">${bars('За форматом', grp(p => p.type))}${bars('За рубрикою', grp(p => p.rubric))}</div>`;
 }
-function sxADView(l) {
-  const A = sxADAnalysis(l), T = A.tot;
-  const tiles = T ? `<div class="tiles six">${sxTile('Витрачено', sxMoney(T.spend), T.n + ' ' + (T.n === 1 ? 'пост' : 'пости'), 1)}${sxTile('Результати', sxInt(T.res), T.cpr ? sxMoney(T.cpr) + ' за 1' : '')}${sxTile('CTR', sxF(T.ctr, 2) + '%', sxInt(T.clicks) + ' кліків')}${sxTile('CPC', T.cpc ? sxMoney(T.cpc) : '—', 'ціна кліка')}${sxTile('CPM', T.cpm ? sxMoney(T.cpm) : '—', 'за 1000 показів')}${sxTile('Охоплення', sxInt(T.reach), T.freq ? 'частота ' + sxF(T.freq) : '')}</div>` : '';
-  const ana = T ? `<div class="box sxa"><h2>Автоматичний аналіз</h2><ul>${A.notes.map(sxNoteH).join('') || '<li class="sxn i">Додай ще дані, щоб з\'явились порівняння.</li>'}</ul></div>`
-    : `<div class="empty">Відкрий пост, який ви просували, і внеси цифри з Meta Ads Manager — тут з'являться витрати, ціна результату й аналіз.</div>`;
-  const cur = '';
-  const mx = T ? sxMetricsBox(sxADMetrics({ ...T, rtype: (A.d[0] && A.d[0].m.rtype) || 'Результати' }, {}, { rng: sxRngOf(A.d) }), 'Розбір кожної метрики · ' + sxPerName()) : '';
-  return tiles + ana + cur + `<h2 class="sech">Публікації <em class="cnt2">${l.length}</em></h2>` + sxList(l) + mx;
+function sxAdsView() {
+  const S = sxSnap(0);
+  if (!S.ad.length) return `<div class="empty">Реклами за ${sxPerName()} не внесено. Відкрий пост, який просували, → вкладка «Реклама» → внеси цифри з Ads Manager.</div>` + sxPromoList(S);
+  const A = S.A, ref = sxRef(S.ad.map(x => x.m));
+  const tiles = `<div class="tiles six">${sxTile('Витрачено', sxMoney(A.spend), S.ad.length + ' креатив.', 1)}${sxTile(A.rtype, sxInt(A.res), A.cpr ? sxMoney(A.cpr) + ' за 1' : '')}${sxTile('CTR', sxF(A.ctr, 2) + '%', sxInt(A.clicks) + ' кліків')}${sxTile('CPM', A.cpm ? sxMoney(A.cpm) : '—', 'частота ' + sxF(A.freq))}${sxTile('Якісні ліди', A.ql ? sxInt(A.ql) : '—', A.ql ? sxMoney(A.cpql) + ' за 1' : 'внось у креативах')}${sxTile('ROMI', A.romi != null ? sxF(A.romi, 0) + '%' : '—', A.rev ? 'дохід ' + sxMoney(A.rev) : 'внеси продажі й дохід')}</div>`;
+  const fn = [['Покази', A.imp, ''], ['Кліки', A.clicks, `CTR ${sxF(A.ctr, 2)}%`], [A.rtype, A.res, `конв. ${sxF(A.cr)}%`], ['Якісні', A.ql, A.ql ? `${sxF(A.qr, 0)}%` : ''], ['Продажі', A.sales, A.sales ? `${sxF(sxPct(A.sales, A.ql || A.res))}%` : '']].filter(x => x[1]);
+  const funnel = `<div class="box sxfun"><h2>Воронка реклами</h2>${fn.map((f, i) => `<div class="sxfr"><span>${esc(f[0])}</span><i style="--w:${Math.max(3, Math.log10(f[1] + 1) / Math.log10(fn[0][1] + 1) * 100)}%"><b>${sxInt(f[1])}</b></i><em>${f[2]}</em></div>`).join('')}</div>`;
+  const vk = { scale: 'g', opt: 'n', test: 'i', off: 'w' };
+  const tbl = `<div class="box"><h2>Креативи</h2><div class="sxtw"><table class="sxt"><thead><tr><th>Креатив</th><th>Витрачено</th><th>CTR</th><th>CPC</th><th>${esc(A.rtype)}</th><th>Ціна</th><th>Частота</th><th>Рішення</th></tr></thead><tbody>
+  ${[...S.ad].sort((a, b) => (a.m.cpr || 1e9) - (b.m.cpr || 1e9)).map(x => { const v = sxVerdict(x.m, ref); return `<tr data-sxo="${esc(x.p.id)}" data-sxot="ads"><td><div class="sxtp">${thumb(x.p)}<span><b>${esc(sxTitle(x.p))}</b><small>${esc(sxDate(x.p))}</small></span></div></td><td>${sxMoney(x.m.spend)}</td><td class="${x.m.ctr >= 1.5 ? 'g' : x.m.ctr < 0.8 ? 'w' : ''}">${sxF(x.m.ctr, 2)}%</td><td>${x.m.cpc ? sxMoney(x.m.cpc) : '—'}</td><td>${sxInt(x.m.res)}</td><td class="${sxRel(x.m.cpr, sxN(sxGoal().cpl) || ref.cpr, true) === 'g' ? 'g' : sxRel(x.m.cpr, sxN(sxGoal().cpl) || ref.cpr, true) === 'w' ? 'w' : ''}">${x.m.cpr ? sxMoney(x.m.cpr) : '—'}</td><td class="${x.m.freq > 3.5 ? 'w' : ''}">${x.m.freq ? sxF(x.m.freq) : '—'}</td><td><span class="sxv ${vk[v.k]}" title="${esc(v.s)}">${v.t}</span></td></tr>` }).join('')}</tbody></table></div></div>`;
+  const br = sxAdBreak(A, {});
+  const brk = `<div class="box sxm"><h2>Розбір метрик · ${sxPerName()}</h2><p class="sxsum ${br.bad ? 'w' : 'g'}">${esc(br.sum)}</p>${br.rows.map(r => `<div class="sxr"><div class="sxrh"><span>${esc(r.k)}</span><b>${esc(r.v)}</b>${SX_STN[r.st] ? `<em class="b${r.st}">${SX_STN[r.st]}</em>` : ''}</div>${r.t.trim() ? `<p>${esc(r.t.trim())}</p>` : ''}</div>`).join('')}</div>`;
+  return tiles + funnel + tbl + brk;
 }
+const sxPromoList = S => { const l = S.pub.slice(0, 12); return l.length ? `<h2 class="sech">Пости періоду</h2><div class="sxl">${l.map((p, i) => `<button class="sxc" data-sxo="${esc(p.id)}" data-sxot="ads">${thumb(p)}<span class="sxb"><span class="t">${esc(sxTitle(p))}</span><span class="meta"><span>${esc(sxDate(p))}</span></span><span class="sxnums"><span class="add">＋ Додати рекламу</span></span></span></button>`).join('')}</div>` : '' };
 function sxRepView() {
-  const t = sxReport();
-  return `<div class="box sxrep"><div class="ph"><h2 style="margin:0">Звіт · ${esc(sxPerName())}</h2><button class="btn cta" data-sxcopy>${sxCopied ? '✓ Скопійовано' : 'Скопіювати'}</button></div><pre>${esc(t)}</pre></div>
-  <p class="hint">Звіт збирається автоматично з цифр, які ви вносите в пости. Період змінюється перемикачем вгорі.</p>`;
+  const t = sxReportText(), note = (settings.notes || {})[sxPer] || '';
+  return `<div class="box sxrep"><div class="ph"><h2 style="margin:0">Звіт · ${esc(sxPerName())}</h2><button class="btn cta" data-sxcopy>${sxCopied ? '✓ Скопійовано' : 'Скопіювати звіт'}</button></div><pre>${esc(t)}</pre></div>
+  <form class="box" data-sxnote><h2>Коментар спеціаліста</h2><p class="note">Твої висновки й контекст (запуски, акції, що змінилось) — додаються в кінець звіту для цього періоду.</p><textarea name="t" rows="4" class="sxta" placeholder="Напр.: запустили нову аудиторію з 10.12, тестуємо 3 нові хуки…">${esc(note)}</textarea><div class="mini"><button class="btn">Зберегти коментар</button></div></form>`;
 }
-function sxField(o, k, n, sub) {
-  return `<label class="fl"><span>${n}${sub ? ` <i>${sub}</i>` : ''}</span><input type="number" min="0" step="any" inputmode="decimal" name="${k}" value="${o && o[k] != null && o[k] !== '' ? esc(o[k]) : ''}" placeholder="0"></label>`;
-}
-function sxCmp(v, a, good = 'up') {
-  if (!a || !v) return '';
-  const d = (v / a - 1) * 100; if (Math.abs(d) < 5) return '<span class="cmp eq">≈ середнього</span>';
-  const better = good === 'up' ? d > 0 : d < 0;
-  return `<span class="cmp ${better ? 'cgood' : 'cbad'}">${d > 0 ? '+' : ''}${sxF(d, 0)}% до сер.</span>`;
-}
-let sxSel = { ig: '7', ads: '7' }, sxEdit = null, sxDelArm = null;
-const SX_SLOTS = { ig: ['7', '30'], ads: ['1', '7', '30'] };
-function sxRecUI(p, kind, cur, slot) {
-  const recs = sxRecs(p, kind).filter(sxHas);
-  return `<div class="box sxrecs"><h2>${kind === 'ads' ? 'Meta Ads' : 'Instagram'} · період</h2><div class="seg sxslots">${SX_SLOTS[kind].map(k => { const r = recs.find(x => x.k === k);
-    return `<button data-sxslot="${k}" aria-pressed="${slot === k}">${SX_TAG[k]}${r ? '<i class="ok">✓</i>' : ''}</button>` }).join('')}</div>
-  ${cur ? `<div class="sxact"><button class="btn" data-sxedit>✎ Редагувати дані «${SX_TAG[slot].toLowerCase()}»</button><button class="btn sxdel" data-sxdel="${esc(cur.id)}">${sxDelArm === cur.id ? 'Точно видалити?' : '🗑 Видалити'}</button></div>` : ''}</div>`;
-}
+
+/* ---------- картка поста ---------- */
 function sxForm(p, kind, rec, slot) {
-  const isNew = !rec.id, F = kind === 'ads' ? SX_AD : SX_IG.filter(([k]) => k !== 'watch' || VERT.includes(p.type) || rec.watch);
-  const hint = kind === 'ads' ? `Meta Ads Manager → кампанія з цим постом → період «${slot === '1' ? 'перший день' : 'перші ' + slot + ' днів'}». Суми — у гривнях.` : `Instagram → пост → «Переглянути статистику» на ${slot}-й день після публікації. Можна заповнити не все.`;
-  return `<form class="box sxf" data-sxsave="${kind}"><h2>${isNew ? 'Внести дані' : 'Редагування'} · ${SX_TAG[slot].toLowerCase()}</h2><p class="note">${hint}</p>
+  const isNew = !rec.id, vid = VERT.includes(p.type), F = kind === 'ads' ? [...SX_AD, ...(vid || rec.plays3 ? SX_ADV : [])] : [...SX_IG, ...(vid || rec.watch ? SX_IGV : [])];
+  const fld = ([k, n, s]) => `<label class="fl"><span>${n}${s ? ` <i>${s}</i>` : ''}</span><input type="number" min="0" step="any" inputmode="decimal" name="${k}" value="${rec[k] != null && rec[k] !== '' ? esc(rec[k]) : ''}" placeholder="0"></label>`;
+  const hint = kind === 'ads' ? `Ads Manager → кампанія/оголошення з цим постом → період «${slot === '1' ? 'перший день' : 'перші ' + slot + ' днів'}». Обовʼязкові лише витрати, покази й результати.` : `Instagram → пост → «Переглянути статистику» на ${slot}-й день. Можна заповнити не все.`;
+  return `<form class="box sxf" data-sxsave="${kind}"><h2>${isNew ? 'Внести' : 'Редагувати'} · ${SX_TAG[slot].toLowerCase()}</h2><p class="note">${hint}</p>
   <input type="hidden" name="id" value="${esc(rec.id || '')}"><input type="hidden" name="k" value="${slot}">
-  <div class="sxg">${F.map(([k, n, s]) => sxField(rec, k, n + (k === 'spend' ? ', ₴' : ''), s)).join('')}
-  ${kind === 'ads' ? `<label class="fl"><span>Тип результату</span><select name="rtype">${SX_RES.map(r => `<option${(rec.rtype || 'Повідомлення') === r ? ' selected' : ''}>${r}</option>`).join('')}</select></label>` : ''}</div>
+  <div class="sxg">${F.map(fld).join('')}${kind === 'ads' ? `<label class="fl"><span>Тип результату</span><select name="rtype">${SX_RES.map(r => `<option${(rec.rtype || 'Повідомлення') === r ? ' selected' : ''}>${r}</option>`).join('')}</select></label>` : ''}</div>
   <div class="mini"><button class="btn cta" type="submit">Зберегти</button>${isNew ? '' : '<button class="btn" type="button" data-sxcancel>Скасувати</button>'}</div></form>`;
 }
 function sxDyn(p, kind) {
-  const recs = SX_SLOTS[kind].map(k => sxRecs(p, kind).filter(sxHas).find(r => r.k === k)).filter(Boolean);
-  if (recs.length < 2) return '';
-  const rows = kind === 'ads' ? [['Витрачено', r => sxN(r.spend), sxMoney], ['Покази', r => sxN(r.impressions), sxInt], ['Охоплення', r => sxN(r.reach), sxInt], ['Кліки', r => sxN(r.clicks), sxInt], ['Результати', r => sxN(r.results), sxInt], ['Ціна результату', r => sxN(r.results) ? sxN(r.spend) / sxN(r.results) : 0, sxMoney]]
-    : [['Охоплення', r => sxN(r.reach), sxInt], ['Перегляди', r => sxN(r.views), sxInt], ['Вподобання', r => sxN(r.likes), sxInt], ['Коментарі', r => sxN(r.comments), sxInt], ['Збереження', r => sxN(r.saves), sxInt], ['Поширення', r => sxN(r.shares), sxInt], ['Підписки', r => sxN(r.follows), sxInt]];
+  const recs = sxRecs(p, kind); if (recs.length < 2) return '';
+  const rows = kind === 'ads' ? [['Витрачено', r => sxN(r.spend), sxMoney], ['Покази', r => sxN(r.impressions), sxInt], ['Кліки', r => sxN(r.clicks), sxInt], ['Результати', r => sxN(r.results), sxInt], ['Ціна результату', r => sxN(r.results) ? sxN(r.spend) / sxN(r.results) : 0, sxMoney]]
+    : [['Охоплення', r => sxN(r.reach), sxInt], ['Перегляди', r => sxN(r.views), sxInt], ['Вподобання', r => sxN(r.likes), sxInt], ['Збереження', r => sxN(r.saves), sxInt], ['Поширення', r => sxN(r.shares), sxInt], ['Підписки', r => sxN(r.follows), sxInt]];
   const used = rows.filter(([, f]) => recs.some(r => f(r) > 0));
-  const head = `<tr><th></th>${recs.map(r => `<th>${SX_TAG[r.k]}</th>`).join('')}</tr>`;
-  const body = used.map(([n, f, fm]) => `<tr><td>${n}</td>${recs.map((r, i) => { const v = f(r), pv = i ? f(recs[i - 1]) : null, d = pv != null && v && pv ? v - pv : null;
-    return `<td>${v ? fm(v) : '—'}${d ? `<em class="${(n === 'Ціна результату' ? d < 0 : d > 0) ? 'cg' : 'cb'}">${d > 0 ? '+' : '−'}${fm(Math.abs(d))}</em>` : ''}</td>` }).join('')}</tr>`).join('');
-  const f0 = used[0], a = f0 && f0[1](recs[0]), b = f0 && f0[1](recs[recs.length - 1]);
-  const note = a && b && b > a ? `<p class="note">${f0[0]}: ${SX_TAG[recs[recs.length - 1].k].toLowerCase()} — у ${sxF(b / a)}× більше, ніж ${SX_TAG[recs[0].k].toLowerCase()}.</p>` : '';
-  return `<div class="box sxdyn"><h2>Порівняння періодів</h2><div class="sxtw"><table>${head}${body}</table></div>${note}</div>`;
+  return `<div class="box sxdyn"><h2>Як ріс пост</h2><div class="sxtw"><table><tr><th></th>${recs.map(r => `<th>${SX_TAG[r.k]}</th>`).join('')}</tr>${used.map(([n, f, fm]) => `<tr><td>${n}</td>${recs.map((r, i) => { const v = f(r), pv = i ? f(recs[i - 1]) : 0, d = i && v && pv ? v - pv : 0;
+    return `<td>${v ? fm(v) : '—'}${d ? `<em class="${(n === 'Ціна результату' ? d < 0 : d > 0) ? 'cg' : 'cb'}">${d > 0 ? '+' : '−'}${fm(Math.abs(d))}</em>` : ''}</td>` }).join('')}</tr>`).join('')}</table></div>
+  ${kind === 'ig' && recs.length > 1 && sxN(recs[0].reach) ? `<p class="note">${sxN(recs[1].reach) / sxN(recs[0].reach) >= 1.5 ? 'Пост продовжує набирати охоплення після першого тижня — «довгограючий» контент (пошук, рекомендації, поширення).' : 'Майже все охоплення пост набрав за перший тиждень — типова динаміка для стрічки.'}</p>` : ''}</div>`;
+}
+function sxCmp(v, a, lowGood) { if (!a || !v) return ''; const d = (v / a - 1) * 100; if (Math.abs(d) < 5) return '<span class="cmp eq">≈ середнього</span>'; const g = lowGood ? d < 0 : d > 0; return `<span class="cmp ${g ? 'cgood' : 'cbad'}">${d > 0 ? '+' : ''}${sxF(d, 0)}% до сер.</span>` }
+function sxIGNotes(m, oth, p) {
+  const n = [], aR = avg(oth, x => x.reach), aE = avg(oth, x => x.er);
+  if (aR && m.reach) { const d = (m.reach / aR - 1) * 100; if (d >= 30) n.push(['g', `Охоплення на ${sxF(d, 0)}% вище середнього — тема/формат зайшли, зроби продовження.`]); else if (d <= -30) n.push(['w', `Охоплення на ${sxF(-d, 0)}% нижче середнього — перевір обкладинку, хук і час публікації.`]) }
+  if (m.reach) {
+    n.push(m.er >= 3 ? ['g', `ER ${sxF(m.er)}% — висока залученість (норма 1–3%).`] : m.er < 1 ? ['w', `ER ${sxF(m.er)}% — низька залученість: додай питання або заклик до дії.`] : ['i', `ER ${sxF(m.er)}% — в межах норми.`]);
+    if (aE && m.er > aE * 1.3) n.push(['g', `Залученість вища за твоє середнє (${sxF(aE)}%).`]);
+    if (m.sr >= 1) n.push(['g', `Збережень ${sxF(m.sr)}% від охоплення — контент сприймають як корисний.`]);
+    if (m.shr >= 1) n.push(['g', `Поширень ${sxF(m.shr)}% — пост приводить нових людей.`]);
+    if (m.visits) n.push(m.pvf >= 10 ? ['g', `${sxF(m.pvf, 0)}% відвідувачів профілю підписались — профіль переконує.`] : ['w', `Лише ${sxF(m.pvf, 0)}% відвідувачів профілю підписались — оновити шапку, актуальні й закріплені пости.`]);
+    if (m.fr) n.push(['i', `${sxF(m.fr)} підписок на 1000 охоплених.`]);
+  }
+  if (m.ret) n.push(m.ret >= 60 ? ['g', `Утримання ${sxF(m.ret, 0)}% тривалості — відео дивляться майже до кінця.`] : m.ret < 30 ? ['w', `Утримання ${sxF(m.ret, 0)}% — відео кидають рано: скороти, дай цінність у перші 3 сек.`] : ['i', `Утримання ${sxF(m.ret, 0)}% тривалості.`]);
+  if (m.skip) n.push(m.skip > 50 ? ['w', `Skip rate ${sxF(m.skip, 0)}% — понад половину гортають одразу: слабкий перший кадр.`] : ['g', `Skip rate ${sxF(m.skip, 0)}% — перший кадр зупиняє.`]);
+  if (m.rv >= 1.8) n.push(['i', `Переглядів у ${sxF(m.rv)}× більше за охоплення — пост дивляться повторно.`]);
+  return n.length ? n : [['i', 'Внеси більше показників, щоб отримати розбір.']];
 }
 function sxPostView() {
   const p = posts.find(x => x.id === sxOpen);
   if (!p) return `<div class="empty">Пост не знайдено. <a href="#stats">До статистики</a></div>`;
-  const others = sxPosts().filter(x => x.id !== p.id), kind = sxPostTab === 'ads' ? 'ads' : 'ig';
-  const head = `<a class="btn sxback" href="#stats">← Усі пости</a><div class="sxph">${thumb(p)}<div><h2>${esc(sxTitle(p))}</h2><div class="meta">${tags(p)}${p.type ? `<span>${esc(p.type)}</span>` : ''}<span>${esc(sxDate(p))}</span>${sxOut(p) ? '' : '<span class="pl">заплановано</span>'}</div>${p.link ? `<a class="lnk" href="${esc(p.link)}" target="_blank" rel="noopener">Відкрити пост ↗</a>` : ''}</div></div>
-  <div class="seg sxtabs">${[['ig', 'Instagram'], ['ads', 'Meta Ads']].map(([k, n]) => `<button data-sxpt="${k}" aria-pressed="${sxPostTab === k}">${n}</button>`).join('')}</div>`;
-  const slot = SX_SLOTS[kind].includes(sxSel[kind]) ? sxSel[kind] : '7';
-  const cur = sxRecs(p, kind).filter(sxHas).find(r => r.k === slot) || null;
+  const kind = sxPostTab === 'ads' ? 'ads' : 'ig', others = sxPosts().filter(x => x.id !== p.id);
+  const head = `<a class="btn sxback" href="#stats">← Статистика</a><div class="sxph">${thumb(p)}<div><h2>${esc(sxTitle(p))}</h2><div class="meta">${tags(p)}${p.type ? `<span>${esc(p.type)}</span>` : ''}<span>${esc(sxDate(p))}</span>${sxOut(p) ? '' : '<span class="pl">заплановано</span>'}</div>
+  <div class="sxpm"><label>Рубрика <select data-sxrubric>${['', ...SX_RUB].map(r => `<option value="${esc(r)}"${(p.rubric || '') === r ? ' selected' : ''}>${r || '—'}</option>`).join('')}</select></label><label>Мета поста <select data-sxpgoal>${['', ...Object.keys(SX_GOALS)].map(g => `<option value="${g}"${(p.pgoal || '') === g ? ' selected' : ''}>${g ? SX_GOALS[g] : '—'}</option>`).join('')}</select></label></div></div></div>
+  <div class="seg sxtabs">${[['ig', 'Органіка'], ['ads', 'Реклама']].map(([k, n]) => `<button data-sxpt="${k}" aria-pressed="${kind === k}">${n}</button>`).join('')}</div>`;
+  const slot = SX_SLOTS[kind].includes(sxSel[kind]) ? sxSel[kind] : '7', recs = sxRecs(p, kind), cur = recs.find(r => r.k === slot) || null;
+  const slots = `<div class="box sxrecs"><div class="seg sxslots">${SX_SLOTS[kind].map(k => `<button data-sxslot="${k}" aria-pressed="${slot === k}">${SX_TAG[k]}${recs.some(r => r.k === k) ? '<i class="ok">✓</i>' : ''}</button>`).join('')}</div>
+  ${cur ? `<div class="sxact"><button class="btn" data-sxedit>✎ Редагувати</button><button class="btn sxdel" data-sxdel="${esc(cur.id)}">${sxDelArm === cur.id ? 'Точно видалити?' : '🗑 Видалити'}</button></div>` : ''}</div>`;
   const editing = sxEdit && sxEdit.kind === kind && sxEdit.post === p.id && sxEdit.k === slot;
   const form = !cur ? sxForm(p, kind, {}, slot) : editing ? sxForm(p, kind, cur, slot) : '';
-  const recUI = sxRecUI(p, kind, cur, slot);
-  if (!cur) return head + recUI + form + sxDyn(p, kind);
-  const cmpNote = `<p class="note">Показано: ${SX_TAG[slot].toLowerCase()}. Порівняння — з іншими постами за ті ж ${slot === '1' ? '1 день' : slot + ' днів'}.</p>`;
+  if (!cur) return head + slots + form + sxDyn(p, kind);
+  const cmpN = `<p class="note">Порівняння — з іншими постами за ті ж ${slot === '1' ? '1 день' : slot + ' днів'}.</p>`;
   if (kind === 'ads') {
-    const m = sxADm(p, cur), oth = others.map(x => sxADm(x, sxPick(x, 'ads', slot))).filter(Boolean);
-    const av = k => avg(oth.filter(x => x[k] > 0), x => x[k]);
-    const ana = `<div class="box sxa"><h2>Аналіз реклами · ${SX_TAG[slot].toLowerCase()}</h2>${cmpNote}<div class="tiles six">
-      ${sxTile('Ціна результату', m.cpr ? sxMoney(m.cpr) : '—', sxCmp(m.cpr, av('cpr'), 'down'), 1)}${sxTile('CTR', sxF(m.ctr, 2) + '%', sxCmp(m.ctr, av('ctr')))}${sxTile('CPC', m.cpc ? sxMoney(m.cpc) : '—', sxCmp(m.cpc, av('cpc'), 'down'))}
-      ${sxTile('CPM', m.cpm ? sxMoney(m.cpm) : '—', sxCmp(m.cpm, av('cpm'), 'down'))}${sxTile('Частота', m.freq ? sxF(m.freq) : '—', '')}${sxTile(esc(m.rtype), sxInt(m.res), '')}</div>
-      <ul>${sxADNotesOne(m).map(sxNoteH).join('')}</ul></div>`;
-    const totSp = sum(sxPosts().filter(sxInPer).map(x => sxADm(x, sxPick(x, 'ads', slot))).filter(Boolean), x => x.spend);
-    const om = sxIGm(p, sxPick(p, 'ig', slot === '1' ? 'last' : slot) || sxPick(p, 'ig', 'last'));
-    const mx = sxMetricsBox(sxADMetrics(m, sxRefOf(oth), { total: totSp, org: om && om.reach }), 'Розбір кожної метрики · ' + SX_TAG[slot].toLowerCase());
-    return head + recUI + form + ana + mx + sxDyn(p, 'ads');
+    const m = sxADm(cur), oth = others.map(x => sxADm(sxPick(x, 'ads', slot))).filter(Boolean), ref = sxRef(oth), v = sxVerdict(m, sxRef(oth.length ? oth : [m]));
+    const ana = `<div class="box sxa"><div class="ph"><h2 style="margin:0">Реклама · ${SX_TAG[slot].toLowerCase()}</h2><span class="sxv ${({ scale: 'g', opt: 'n', test: 'i', off: 'w' })[v.k]}">${v.t}</span></div><p class="note">${esc(v.s)}</p>${cmpN}<div class="tiles six">
+      ${sxTile('Ціна результату', m.cpr ? sxMoney(m.cpr) : '—', sxCmp(m.cpr, ref.cpr, 1), 1)}${sxTile('CTR', sxF(m.ctr, 2) + '%', sxCmp(m.ctr, ref.ctr))}${sxTile('CPC', m.cpc ? sxMoney(m.cpc) : '—', sxCmp(m.cpc, ref.cpc, 1))}${sxTile('CPM', m.cpm ? sxMoney(m.cpm) : '—', sxCmp(m.cpm, ref.cpm, 1))}${sxTile(m.hook ? 'Hook rate' : 'Частота', m.hook ? sxF(m.hook) + '%' : m.freq ? sxF(m.freq) : '—', m.hook ? 'норма 25–30%' : '')}${sxTile(esc(m.rtype), sxInt(m.res), m.ql ? `якісних ${sxInt(m.ql)}` : '')}</div></div>`;
+    const br = sxAdBreak(m, ref);
+    const brk = `<div class="box sxm"><h2>Розбір кожної метрики</h2><p class="sxsum ${br.bad ? 'w' : 'g'}">${esc(br.sum)}</p>${br.rows.map(r => `<div class="sxr"><div class="sxrh"><span>${esc(r.k)}</span><b>${esc(r.v)}</b>${SX_STN[r.st] ? `<em class="b${r.st}">${SX_STN[r.st]}</em>` : ''}</div>${r.t.trim() ? `<p>${esc(r.t.trim())}</p>` : ''}</div>`).join('')}</div>`;
+    const om = sxIGm(sxPick(p, 'ig'), p);
+    const mix = om && om.reach && m.reach ? `<div class="box"><h2>Органіка + реклама</h2><p class="note">Органічне охоплення ${sxInt(om.reach)} · рекламне ${sxInt(m.reach)} — реклама дала ${sxF(sxPct(m.reach, om.reach + m.reach), 0)}% загального охоплення поста.</p></div>` : '';
+    return head + slots + form + ana + brk + mix + sxDyn(p, 'ads');
   }
-  const m = sxIGm(p, cur), oth = others.map(x => sxIGm(x, sxPick(x, 'ig', slot))).filter(x => x && x.reach);
-  const av = k => avg(oth, x => x[k]);
-  const ana = `<div class="box sxa"><h2>Аналіз поста · ${SX_TAG[slot].toLowerCase()}</h2>${cmpNote}<div class="tiles six">
-    ${sxTile('Охоплення', sxInt(m.reach), sxCmp(m.reach, av('reach')), 1)}${sxTile('ER', sxF(m.er) + '%', sxCmp(m.er, av('er')))}${sxTile('Взаємодії', sxInt(m.inter), sxCmp(m.inter, av('inter')))}
-    ${sxTile('Збереження', sxInt(m.saves), m.reach ? sxF(m.sr) + '% від охопл.' : '')}${sxTile('Поширення', sxInt(m.shares), m.reach ? sxF(m.shr) + '% від охопл.' : '')}${sxTile('Підписки', sxInt(m.follows), m.reach && m.follows ? sxF(m.fr) + ' на 1000' : '')}</div>
-    <ul>${sxIGNotesOne(m, oth).map(sxNoteH).join('')}</ul>${oth.length ? '' : '<p class="note">Порівняння зʼявиться, коли внесеш дані за цей же період ще хоча б для одного поста.</p>'}</div>`;
-  return head + recUI + form + ana + sxDyn(p, 'ig');
-}
-function sxDefDate(p, k) {
-  if (!p.date || k === 'x') return today();
-  const d = addD(p.date, k === '30' ? 30 : 7); return d > today() ? today() : d;
-}
-function sxIGNotesOne(m, oth) {
-  const n = [], aR = avg(oth, x => x.reach), aE = avg(oth, x => x.er);
-  if (aR && m.reach) {
-    const d = (m.reach / aR - 1) * 100;
-    if (d >= 30) n.push({ t: 'g', s: `Охоплення на ${sxF(d, 0)}% вище середнього — тема або формат зайшли, варто повторити.` });
-    else if (d <= -30) n.push({ t: 'w', s: `Охоплення на ${sxF(-d, 0)}% нижче середнього — перевір обкладинку, перші 2 секунди і час публікації.` });
-  }
-  if (m.reach) {
-    if (m.er >= 3) n.push({ t: 'g', s: `ER ${sxF(m.er)}% — висока залученість.` });
-    else if (m.er < 1) n.push({ t: 'w', s: `ER ${sxF(m.er)}% — низька залученість, додай чіткий заклик до дії.` });
-    if (aE && m.er > aE * 1.3) n.push({ t: 'g', s: `Залученість вища за твоє середнє (${sxF(aE)}%).` });
-    if (m.sr >= 1) n.push({ t: 'g', s: `Багато збережень — пост сприймають як корисний.` });
-    if (m.shr >= 1) n.push({ t: 'g', s: `Пост активно поширюють — це дає нове охоплення.` });
-    if (m.views && m.reach && m.views / m.reach >= 2) n.push({ t: 'i', s: `Переглядів у ${sxF(m.views / m.reach)}× більше за охоплення — пост дивляться повторно.` });
-  }
-  if (!n.length) n.push({ t: 'i', s: 'Показники в нормі. Внеси дані для інших постів, щоб бачити порівняння.' });
-  return n;
-}
-function sxADNotesOne(m) {
-  const n = [];
-  if (m.imp) { if (m.ctr < 0.8) n.push({ t: 'w', s: `CTR ${sxF(m.ctr, 2)}% — креатив слабо чіпляє.` }); else if (m.ctr >= 1.5) n.push({ t: 'g', s: `CTR ${sxF(m.ctr, 2)}% — креатив добре чіпляє.` }) }
-  if (m.freq >= 3) n.push({ t: 'w', s: `Частота ${sxF(m.freq)} — аудиторія бачить рекламу забагато разів, час оновити креатив.` });
-  if (m.spend && !m.res) n.push({ t: 'w', s: `Витрачено ${sxMoney(m.spend)} без результатів — перевір ціль кампанії та посадку.` });
-  if (m.clicks && m.res) n.push({ t: 'i', s: `Конверсія кліків у результат: ${sxF(sxPct(m.res, m.clicks))}%.` });
-  if (!n.length) n.push({ t: 'i', s: 'Показники в нормі.' });
-  return n;
+  const m = sxIGm(cur, p), oth = others.map(x => sxIGm(sxPick(x, 'ig', slot), x)).filter(x => x && x.reach), av = k => avg(oth, x => x[k]);
+  const ana = `<div class="box sxa"><h2>Органіка · ${SX_TAG[slot].toLowerCase()}</h2>${cmpN}<div class="tiles six">
+    ${sxTile('Охоплення', sxInt(m.reach), sxCmp(m.reach, av('reach')), 1)}${sxTile('ER', sxF(m.er) + '%', sxCmp(m.er, av('er')))}${sxTile('Збер. + пошир.', sxF(m.deep) + '%', sxCmp(m.deep, av('deep')))}${sxTile('Підписки', sxInt(m.follows), m.fr ? sxF(m.fr) + ' на 1000' : '')}${sxTile('Візити профілю', sxInt(m.visits), m.visits ? sxF(m.vr) + '% охоплених' : '')}${m.ret ? sxTile('Утримання', sxF(m.ret, 0) + '%', 'від тривалості') : sxTile('Перегляди', sxInt(m.views), m.rv ? sxF(m.rv) + ' на людину' : '')}</div>
+    <ul>${sxIGNotes(m, oth, p).map(([t, s]) => sxNote(t, s)).join('')}</ul>${oth.length ? '' : '<p class="note">Порівняння зʼявиться, коли буде ще хоча б один пост з даними за цей період.</p>'}</div>`;
+  return head + slots + form + ana + sxDyn(p, 'ig');
 }
 function vSX() {
   if (sxOpen) return sxPostView();
-  const l = sxPosts().filter(sxInPer);
-  return sxSubsBox() + sxHead() + (sxTab === 'ads' ? sxADView(l) : sxTab === 'rep' ? sxRepView() : sxIGView(l));
+  return sxHead() + (sxTab === 'ig' ? sxContent() : sxTab === 'ads' ? sxAdsView() : sxTab === 'rep' ? sxRepView() : sxOverview());
 }
 
 /* ---------- події ---------- */
 MA.addEventListener('click', e => {
   if (view !== 'stats') return;
   const el = e.target;
+  if (el.closest('select,textarea,input')) return;
+  const P = () => posts.find(x => x.id === sxOpen), kind = sxPostTab === 'ads' ? 'ads' : 'ig';
   const t = el.closest('[data-sxtab]'); if (t) { sxTab = t.dataset.sxtab; sxCopied = false; render(); return }
   const pr = el.closest('[data-sxper]'); if (pr) { sxPer = pr.dataset.sxper; sxCopied = false; render(); return }
-  const pt = el.closest('[data-sxpt]'); if (pt) { sxPostTab = pt.dataset.sxpt; render(); return }
-  const o = el.closest('[data-sxo]'); if (o) { sxPostTab = sxTab === 'ads' ? 'ads' : 'ig'; sxEdit = null; sxDelArm = null; sxSel = { ig: sxBasis === '30' ? '30' : '7', ads: ['1', '30'].includes(sxBasis) ? sxBasis : '7' }; location.hash = 'st-' + o.dataset.sxo; return }
-  const bs = el.closest('[data-sxbasis]'); if (bs) { sxBasis = bs.dataset.sxbasis; render(); return }
-  const kind = sxPostTab === 'ads' ? 'ads' : 'ig', P = () => posts.find(x => x.id === sxOpen);
+  const so = el.closest('[data-sxsort]'); if (so) { sxSort.ig = so.dataset.sxsort === sxSort.ig ? 'date' : so.dataset.sxsort; render(); return }
+  const rb = el.closest('[data-sxrub]'); if (rb) { sxRubF = rb.dataset.sxrub; render(); return }
+  const o = el.closest('[data-sxo]'); if (o) { sxPostTab = o.dataset.sxot === 'ads' ? 'ads' : 'ig'; sxEdit = null; sxDelArm = null; const p = posts.find(x => x.id === o.dataset.sxo); sxSel = { ig: p && sxRecs(p, 'ig').length ? sxRecs(p, 'ig').slice(-1)[0].k : (p && sxAge(p, today()) >= 30 ? '30' : '7'), ads: p && sxRecs(p, 'ads').length ? sxRecs(p, 'ads').slice(-1)[0].k : '7' }; location.hash = 'st-' + o.dataset.sxo; return }
+  const pt = el.closest('[data-sxpt]'); if (pt) { sxPostTab = pt.dataset.sxpt; sxEdit = null; sxDelArm = null; render(); return }
   const sl = el.closest('[data-sxslot]'); if (sl) { sxSel[kind] = sl.dataset.sxslot; sxEdit = null; sxDelArm = null; render(); return }
   if (el.closest('[data-sxedit]')) { const p = P(); if (!p) return; sxDelArm = null; sxEdit = { kind, post: p.id, k: sxSel[kind] }; render(); setTimeout(() => document.querySelector('[data-sxsave]')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); return }
   if (el.closest('[data-sxcancel]')) { sxEdit = null; render(); return }
   const dl = el.closest('[data-sxdel]'); if (dl) { const id = dl.dataset.sxdel; if (sxDelArm !== id) { sxDelArm = id; render(); return } sxDelArm = null; const p = P(); if (!p) return;
-    const l = sxRecs(p, kind).filter(x => x.id !== id), n = { ...p, [kind + 'S']: l, [kind]: null }; if (kind === 'ig') n.stats = {}; sxEdit = null; save(n); toast('Дані видалено'); return }
-  const sd = el.closest('[data-sxsubdel]'); if (sd) { const k = sd.dataset.sxsubdel; if (sxSubDel !== k) { sxSubDel = k; render(); return } sxSubDel = null; sxSaveSubs(sxSubs().filter(x => x.d + '|' + x.n + '|' + (x.at || 0) !== k)); toast('Запис видалено'); return }
-  if (el.closest('[data-sxcopy]')) {
-    const txt = sxReport();
-    const done = () => { sxCopied = true; render(); toast('Звіт скопійовано') };
+    const n = { ...p, [kind + 'S']: sxRecs(p, kind).filter(x => x.id !== id), [kind]: null }; if (kind === 'ig') n.stats = {}; sxEdit = null; save(n); toast('Дані видалено'); return }
+  if (el.closest('[data-sxgoalo]')) { sxGoalsOpen = !sxGoalsOpen; render(); return }
+  if (el.closest('[data-sxgoalx]')) { sxGoalsOpen = false; render(); return }
+  const sd = el.closest('[data-sxsubdel]'); if (sd) { const k = sd.dataset.sxsubdel; if (sxSubDel !== k) { sxSubDel = k; render(); return } sxSubDel = null; sxSetSettings({ subs: sxSubs().filter(x => x.d + '|' + x.n + '|' + (x.at || 0) !== k) }, 'Запис видалено'); return }
+  if (el.closest('[data-sxcopy]')) { const txt = sxReportText(), done = () => { sxCopied = true; render(); toast('Звіт скопійовано') };
     if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done, () => toast('Не вдалося скопіювати'));
-    else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done() } catch (_) { toast('Не вдалося скопіювати') } ta.remove() }
-  }
+    else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done() } catch (_) { toast('Не вдалося скопіювати') } ta.remove() } }
+}, true);
+MA.addEventListener('change', e => {
+  if (view !== 'stats' || !sxOpen) return;
+  const s = e.target.closest('[data-sxrubric],[data-sxpgoal]'); if (!s) return;
+  const p = posts.find(x => x.id === sxOpen); if (!p) return;
+  save({ ...p, [s.matches('[data-sxrubric]') ? 'rubric' : 'pgoal']: s.value }); toast('Збережено');
 }, true);
 MA.addEventListener('submit', e => {
-  const sf = e.target.closest && e.target.closest('[data-sxsub]');
-  if (sf) { e.preventDefault(); e.stopImmediatePropagation(); const fd = new FormData(sf), d = String(fd.get('d') || today()), n = Math.round(+fd.get('n'));
-    if (!(n >= 0) || String(fd.get('n')).trim() === '') { toast('Впиши кількість підписників'); return }
-    const l = sxSubs().filter(x => x.d !== d); l.push({ d, n, at: Date.now(), by: window.cpMe?.name || '' }); sxSaveSubs(l);
-    const pr = l.filter(x => x.d < d).sort((a, b) => a.d.localeCompare(b.d)).pop(); toast(pr ? `Збережено · ${n - pr.n >= 0 ? '+' : '−'}${Math.abs(n - pr.n)} від ${fmtDay(pr.d)}` : 'Збережено'); return }
-  const f = e.target.closest && e.target.closest('[data-sxsave]'); if (!f) return;
+  const f = e.target; if (view !== 'stats') return;
+  if (f.matches('[data-sxsub]')) { e.preventDefault(); e.stopImmediatePropagation(); const fd = new FormData(f), d = String(fd.get('d') || today()), raw = String(fd.get('n') || '').trim(), n = Math.round(+raw);
+    if (!raw || !(n >= 0)) { toast('Впиши кількість підписників'); return }
+    const l = sxSubs().filter(x => x.d !== d); l.push({ d, n, at: Date.now(), by: window.cpMe?.name || '' }); const pr = l.filter(x => x.d < d).sort((a, b) => a.d.localeCompare(b.d)).pop();
+    sxSetSettings({ subs: l }, pr ? `Збережено · ${n - pr.n >= 0 ? '+' : '−'}${Math.abs(n - pr.n)} від ${fmtDay(pr.d)}` : 'Збережено'); return }
+  if (f.matches('[data-sxgoals]')) { e.preventDefault(); e.stopImmediatePropagation(); const fd = new FormData(f), g = {}; for (const [k, v] of fd.entries()) g[k] = sxN(v); sxGoalsOpen = false; sxSetSettings({ goals: g }, 'Цілі збережено'); return }
+  if (f.matches('[data-sxnote]')) { e.preventDefault(); e.stopImmediatePropagation(); sxSetSettings({ notes: { ...(settings.notes || {}), [sxPer]: String(new FormData(f).get('t') || '') } }, 'Коментар збережено'); return }
+  if (!f.matches('[data-sxsave]')) return;
   e.preventDefault(); e.stopImmediatePropagation();
   const p = posts.find(x => x.id === sxOpen); if (!p) return;
   const k = f.dataset.sxsave, fd = new FormData(f), id = String(fd.get('id') || ''), slot = String(fd.get('k') || '7');
   const o = { at: Date.now(), d: today(), k: slot, by: window.cpMe?.name || '' };
   for (const [n, v] of fd.entries()) { if (n === 'id' || n === 'k') continue; o[n] = n === 'rtype' ? v : (String(v).trim() === '' ? '' : Math.max(0, +String(v).replace(',', '.')) || 0) }
   if (!sxHas(o)) { toast('Впиши хоча б одну цифру'); return }
-  const l = sxRecs(p, k).filter(sxHas).filter(x => x.k !== slot || x.id === id); const ix = l.findIndex(x => x.id === id);
-  if (ix >= 0) l[ix] = { ...l[ix], ...o }; else l.push({ ...o, id: uid() });
+  const l = sxRecs(p, k).filter(x => x.k !== slot), prev = sxRecs(p, k).find(x => x.k === slot);
+  l.push({ ...o, id: prev ? prev.id : uid() });
   const np = { ...p, [k + 'S']: l, [k]: null }; if (k === 'ig') np.stats = {};
-  sxSel[k] = slot; sxEdit = null;
-  save(np); toast((ix >= 0 ? 'Оновлено' : 'Збережено') + ' · ' + SX_TAG[slot].toLowerCase());
+  sxEdit = null; save(np); toast((prev ? 'Оновлено' : 'Збережено') + ' · ' + SX_TAG[slot].toLowerCase());
 }, true);
 
 setSync(false,'Підключення…');route();
