@@ -221,6 +221,19 @@ h1.go{animation:up .45s var(--ease)}
 
 <style>
 /* manual stats */
+.sxrecs .note{margin:0 0 10px}.sxrcl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.sxrc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-align:left}
+.sxrc b{font-size:14px}.sxrc span{font-size:12px;color:var(--mut);font-weight:700}
+.sxrc.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sxrc.on span{color:inherit;opacity:.75}
+.sxadd,.sxact{display:flex;flex-wrap:wrap;gap:8px}.sxact{margin-bottom:10px}.sxdel{color:#e03131}
+.sxtw{overflow-x:auto}.sxdyn table{border-collapse:collapse;width:100%;font-size:14px}
+.sxdyn th,.sxdyn td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.sxdyn th:first-child,.sxdyn td:first-child{text-align:left;font-weight:800}
+.sxdyn th small{display:block;color:var(--mut);font-weight:600;font-size:11.5px}
+.sxdyn td em{display:block;font-style:normal;font-size:12px;font-weight:800}.sxdyn em.cg{color:#2f9e44}.sxdyn em.cb{color:#e03131}
+.sxbar .sxbs{flex:0 1 auto}
+.sxtag{color:#2a3cff}
+
 .sxsub{display:grid;gap:12px}
 .sxst{display:flex;align-items:center;gap:16px;justify-content:space-between}
 .sxst small{color:var(--mut);font-weight:800;font-size:12.5px}.sxst b{display:block;font:700 clamp(28px,7vw,38px)/1.1 "Dela Gothic One"}
@@ -1600,20 +1613,37 @@ const SX_AD = [
 ];
 const SX_RES = ['Повідомлення', 'Ліди', 'Кліки по посиланню', 'Підписки', 'Перегляди відео', 'Взаємодії', 'Інше'];
 
-const sxCur = () => settings.cur || '$';
+const sxCur = () => '₴';
 const sxN = v => { const n = +String(v ?? '').replace(',', '.'); return isFinite(n) && n > 0 ? n : 0 };
 const sxHas = o => !!o && Object.entries(o).some(([k, v]) => k !== 'at' && k !== 'rtype' && sxN(v) > 0);
-const sxIG = p => p.ig || (p.stats && sxHas({ a: p.stats.reach, b: p.stats.likes, c: p.stats.saves, d: p.stats.com })
-  ? { reach: p.stats.reach, likes: p.stats.likes, saves: p.stats.saves, comments: p.stats.com } : null);
-const sxAD = p => p.ads || null;
+/* заміри: у кожного поста список записів за датами (через тиждень, через 30 днів, інша дата) */
+const sxAge = (p, d) => p.date && d ? Math.round((pd(d) - pd(p.date)) / 864e5) : null;
+const sxTagOf = (p, d) => { const a = sxAge(p, d); return a == null ? 'x' : a >= 5 && a <= 10 ? '7' : a >= 24 && a <= 40 ? '30' : 'x' };
+const SX_TAG = { '7': 'Через тиждень', '30': 'Через 30 днів', x: 'Замір' };
+function sxRecs(p, kind) {
+  const key = kind + 'S';
+  if (Array.isArray(p[key])) return [...p[key]].sort((a, b) => (a.d || '').localeCompare(b.d || '') || (a.at || 0) - (b.at || 0));
+  let o = kind === 'ig' ? (p.ig || (p.stats && sxHas({ a: p.stats.reach, b: p.stats.likes, c: p.stats.saves, e: p.stats.com }) ? { reach: p.stats.reach, likes: p.stats.likes, saves: p.stats.saves, comments: p.stats.com } : null)) : p.ads;
+  if (!sxHas(o)) return [];
+  const d = o.at ? ymd(new Date(o.at)) : today();
+  return [{ ...o, id: 'r0', d, k: o.k || sxTagOf(p, d) }];
+}
+let sxBasis = 'last';
+function sxPick(p, kind, basis = sxBasis) {
+  const l = sxRecs(p, kind).filter(sxHas); if (!l.length) return null;
+  if (basis === 'last') return l[l.length - 1];
+  return [...l].reverse().find(r => r.k === basis) || null;
+}
+const sxIG = p => sxPick(p, 'ig');
+const sxAD = p => sxPick(p, 'ads');
 const sxPct = (a, b) => b > 0 ? a / b * 100 : 0;
 const sxF = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('uk');
-const sxMoney = n => sxCur() + (n >= 100 ? Math.round(n).toLocaleString('uk') : n.toLocaleString('uk', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+const sxMoney = n => (n >= 100 ? Math.round(n).toLocaleString('uk') : n.toLocaleString('uk', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + ' ₴';
 const sxInt = n => Math.round(n).toLocaleString('uk');
 
 /* метрики одного поста */
-function sxIGm(p) {
-  const s = sxIG(p); if (!sxHas(s)) return null;
+function sxIGm(p, rec) {
+  const s = rec === undefined ? sxIG(p) : rec; if (!sxHas(s)) return null;
   const g = k => sxN(s[k]);
   const reach = g('reach'), inter = g('likes') + g('comments') + g('saves') + g('shares');
   return {
@@ -1622,8 +1652,8 @@ function sxIGm(p) {
     er: sxPct(inter, reach), sr: sxPct(g('saves'), reach), shr: sxPct(g('shares'), reach), fr: reach ? g('follows') / reach * 1000 : 0,
   };
 }
-function sxADm(p) {
-  const a = sxAD(p); if (!sxHas(a)) return null;
+function sxADm(p, rec) {
+  const a = rec === undefined ? sxAD(p) : rec; if (!sxHas(a)) return null;
   const g = k => sxN(a[k]);
   const spend = g('spend'), imp = g('impressions'), reach = g('reach'), clicks = g('clicks'), res = g('results');
   return {
@@ -1807,6 +1837,7 @@ function sxReport() {
   const L = [];
   L.push(`ЗВІТ ПО КОНТЕНТУ — ${sxPerName()}`);
   L.push(`Сформовано: ${fmtDay(today())} ${new Date().getFullYear()}`);
+  L.push(`Дані: ${sxBasis === 'last' ? 'останні заміри' : SX_TAG[sxBasis].toLowerCase() + ' після публікації'}`);
   L.push(`Публікацій у періоді: ${l.length} (з даними Instagram: ${I.d.length}, з рекламою: ${A.d.length})`);
   { const sl = sxSubs(), la = sl[sl.length - 1]; if (la) { const from = sxPer === 'all' ? '0' : addD(today(), -(+sxPer)); const b = [...sl].reverse().find(x => x.d <= from) || sl[0]; L.push(`Підписники: ${la.n.toLocaleString('uk')} (станом на ${fmtDay(la.d)})${b !== la ? `, зміна за період: ${la.n - b.n >= 0 ? '+' : ''}${(la.n - b.n).toLocaleString('uk')}` : ''}`) } }
   L.push('');
@@ -1844,15 +1875,17 @@ const sxNoteH = n => `<li class="sxn ${n.t}">${esc(n.s)}</li>`;
 const sxTile = (k, v, sub, ac) => `<div class="tile${ac ? ' ac' : ''}"><small>${k}</small><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
 function sxHead() {
   return `<div class="sxbar"><div class="seg sxtabs">${[['ig', 'Instagram'], ['ads', 'Meta Ads'], ['rep', 'Звіт']].map(([k, n]) => `<button data-sxtab="${k}" aria-pressed="${sxTab === k}">${n}</button>`).join('')}</div>
+  ${sxTab !== 'rep' ? `<div class="seg sm sxbs">${[['last', 'Останні дані'], ['7', 'Через тиждень'], ['30', 'Через 30 днів']].map(([k, n]) => `<button data-sxbasis="${k}" aria-pressed="${sxBasis === k}">${n}</button>`).join('')}</div>` : ''}
   <div class="seg sm sxper">${[['7', '7 днів'], ['30', '30 днів'], ['90', '90 днів'], ['all', 'Усі']].map(([k, n]) => `<button data-sxper="${k}" aria-pressed="${sxPer === k}">${n}</button>`).join('')}</div></div>`;
 }
 function sxCard(p, i) {
-  const out = sxOut(p), m = sxTab === 'ads' ? sxADm(p) : sxIGm(p);
+  const out = sxOut(p), kd = sxTab === 'ads' ? 'ads' : 'ig', rec = sxPick(p, kd), m = kd === 'ads' ? sxADm(p, rec) : sxIGm(p, rec), nr = sxRecs(p, kd).filter(sxHas).length;
+  const what = sxBasis === 'last' ? (kd === 'ads' ? 'дані реклами' : 'дані з Instagram') : 'замір «' + SX_TAG[sxBasis].toLowerCase() + '»';
   let nums;
-  if (sxTab === 'ads') nums = m ? `<span><b>${sxMoney(m.spend)}</b>витрачено</span><span><b>${sxInt(m.res)}</b>${esc(m.rtype.toLowerCase())}</span><span><b>${m.cpr ? sxMoney(m.cpr) : '—'}</b>за результат</span>` : `<span class="add">＋ Додати дані реклами</span>`;
-  else nums = m ? `<span><b>${sxInt(m.reach)}</b>охоплення</span><span><b>${sxF(m.er)}%</b>ER</span><span><b>${sxInt(m.saves)}</b>збереж.</span>` : `<span class="add">＋ Додати дані з Instagram</span>`;
+  if (sxTab === 'ads') nums = m ? `<span><b>${sxMoney(m.spend)}</b>витрачено</span><span><b>${sxInt(m.res)}</b>${esc(m.rtype.toLowerCase())}</span><span><b>${m.cpr ? sxMoney(m.cpr) : '—'}</b>за результат</span>` : `<span class="add">＋ Додати ${what}</span>`;
+  else nums = m ? `<span><b>${sxInt(m.reach)}</b>охоплення</span><span><b>${sxF(m.er)}%</b>ER</span><span><b>${sxInt(m.saves)}</b>збереж.</span>` : `<span class="add">＋ Додати ${what}</span>`;
   return `<button class="sxc" data-sxo="${esc(p.id)}" style="animation-delay:${Math.min(i, 14) * 30}ms">${thumb(p)}<span class="sxb"><span class="t">${esc(sxTitle(p))}</span>
-  <span class="meta">${tags(p)}${p.type ? `<span>${esc(p.type)}</span>` : ''}<span>${esc(sxDate(p))}</span>${out ? '' : '<span class="pl">заплановано</span>'}</span>
+  <span class="meta">${tags(p)}${p.type ? `<span>${esc(p.type)}</span>` : ''}<span>${esc(sxDate(p))}</span>${out ? '' : '<span class="pl">заплановано</span>'}${m && rec ? `<span class="sxtag">${SX_TAG[rec.k] === 'Замір' ? 'замір ' + esc(fmtDay(rec.d)) : SX_TAG[rec.k].toLowerCase()}${nr > 1 ? ' · ' + nr + ' заміри' : ''}</span>` : ''}</span>
   <span class="sxnums">${nums}</span></span></button>`;
 }
 function sxList(l) {
@@ -1872,7 +1905,7 @@ function sxADView(l) {
   const tiles = T ? `<div class="tiles six">${sxTile('Витрачено', sxMoney(T.spend), T.n + ' ' + (T.n === 1 ? 'пост' : 'пости'), 1)}${sxTile('Результати', sxInt(T.res), T.cpr ? sxMoney(T.cpr) + ' за 1' : '')}${sxTile('CTR', sxF(T.ctr, 2) + '%', sxInt(T.clicks) + ' кліків')}${sxTile('CPC', T.cpc ? sxMoney(T.cpc) : '—', 'ціна кліка')}${sxTile('CPM', T.cpm ? sxMoney(T.cpm) : '—', 'за 1000 показів')}${sxTile('Охоплення', sxInt(T.reach), T.freq ? 'частота ' + sxF(T.freq) : '')}</div>` : '';
   const ana = T ? `<div class="box sxa"><h2>Автоматичний аналіз</h2><ul>${A.notes.map(sxNoteH).join('') || '<li class="sxn i">Додай ще дані, щоб з\'явились порівняння.</li>'}</ul></div>`
     : `<div class="empty">Відкрий пост, який ви просували, і внеси цифри з Meta Ads Manager — тут з'являться витрати, ціна результату й аналіз.</div>`;
-  const cur = `<div class="sxcur">Валюта рекламного кабінету: ${['$', '₴', '€'].map(c => `<button data-sxcur="${c}" aria-pressed="${sxCur() === c}">${c}</button>`).join('')}</div>`;
+  const cur = '';
   const mx = T ? sxMetricsBox(sxADMetrics({ ...T, rtype: (A.d[0] && A.d[0].m.rtype) || 'Результати' }, {}, { rng: sxRngOf(A.d) }), 'Розбір кожної метрики · ' + sxPerName()) : '';
   return tiles + ana + cur + `<h2 class="sech">Публікації <em class="cnt2">${l.length}</em></h2>` + sxList(l) + mx;
 }
@@ -1890,37 +1923,73 @@ function sxCmp(v, a, good = 'up') {
   const better = good === 'up' ? d > 0 : d < 0;
   return `<span class="cmp ${better ? 'cgood' : 'cbad'}">${d > 0 ? '+' : ''}${sxF(d, 0)}% до сер.</span>`;
 }
+let sxSel = { ig: null, ads: null }, sxEdit = null, sxDelArm = null;
+function sxRecUI(p, kind, recs, cur) {
+  const has = k => recs.some(r => r.k === k);
+  const chips = recs.map(r => { const a = sxAge(p, r.d);
+    return `<button class="sxrc${cur && r.id === cur.id ? ' on' : ''}" data-sxrec="${esc(r.id)}"><b>${SX_TAG[r.k] || 'Замір'}</b><span>${esc(fmtDay(r.d))}${a != null && a >= 0 ? ' · ' + a + ' дн після публікації' : ''}</span></button>` }).join('');
+  const add = `<div class="sxadd">${has('7') ? '' : `<button class="btn" data-sxadd="7">＋ Через тиждень</button>`}${has('30') ? '' : `<button class="btn" data-sxadd="30">＋ Через 30 днів</button>`}<button class="btn" data-sxadd="x">＋ Інша дата</button></div>`;
+  const act = cur ? `<div class="sxact"><button class="btn" data-sxedit="${esc(cur.id)}">✎ Редагувати цей замір</button><button class="btn sxdel" data-sxdel="${esc(cur.id)}">${sxDelArm === cur.id ? 'Точно видалити?' : '🗑 Видалити'}</button></div>` : '';
+  return `<div class="box sxrecs"><h2>Заміри ${kind === 'ads' ? 'реклами' : 'Instagram'}</h2><p class="note">Вноси цифри на певну дату: через тиждень і через 30 днів після публікації — так видно, як пост «доростає».</p>${recs.length ? `<div class="sxrcl">${chips}</div>` + act : ''}${add}</div>`;
+}
+function sxForm(p, kind, rec) {
+  const isNew = !rec.id, F = kind === 'ads' ? SX_AD : SX_IG.filter(([k]) => k !== 'watch' || VERT.includes(p.type) || rec.watch);
+  return `<form class="box sxf" data-sxsave="${kind}"><h2>${isNew ? 'Новий замір' : 'Редагування заміру'} · ${kind === 'ads' ? 'Meta Ads' : 'Instagram'}</h2>
+  <p class="note">${kind === 'ads' ? 'Meta Ads Manager → кампанія з цим постом. Цифри накопичувальні: все, що є на цю дату. Суми — у гривнях.' : 'Instagram → пост → «Переглянути статистику». Можна заповнити не все.'}</p>
+  <input type="hidden" name="id" value="${esc(rec.id || '')}">
+  <div class="sxg"><label class="fl"><span>Дата заміру <i>${p.date ? 'публікація ' + esc(fmtDay(p.date)) : ''}</i></span><input type="date" name="d" value="${esc(rec.d || today())}" max="${today()}" required></label>
+  ${F.map(([k, n, s]) => sxField(rec, k, n + (k === 'spend' ? ', ₴' : ''), s)).join('')}
+  ${kind === 'ads' ? `<label class="fl"><span>Тип результату</span><select name="rtype">${SX_RES.map(r => `<option${(rec.rtype || 'Повідомлення') === r ? ' selected' : ''}>${r}</option>`).join('')}</select></label>` : ''}</div>
+  <div class="mini"><button class="btn cta" type="submit">Зберегти</button><button class="btn" type="button" data-sxcancel>Скасувати</button></div></form>`;
+}
+function sxDyn(p, kind, recs) {
+  if (recs.length < 2) return '';
+  const rows = kind === 'ads' ? [['Витрачено', r => sxN(r.spend), sxMoney], ['Покази', r => sxN(r.impressions), sxInt], ['Охоплення', r => sxN(r.reach), sxInt], ['Кліки', r => sxN(r.clicks), sxInt], ['Результати', r => sxN(r.results), sxInt], ['Ціна результату', r => sxN(r.results) ? sxN(r.spend) / sxN(r.results) : 0, sxMoney]]
+    : [['Охоплення', r => sxN(r.reach), sxInt], ['Перегляди', r => sxN(r.views), sxInt], ['Вподобання', r => sxN(r.likes), sxInt], ['Коментарі', r => sxN(r.comments), sxInt], ['Збереження', r => sxN(r.saves), sxInt], ['Поширення', r => sxN(r.shares), sxInt], ['Підписки', r => sxN(r.follows), sxInt]];
+  const used = rows.filter(([, f]) => recs.some(r => f(r) > 0));
+  const head = `<tr><th></th>${recs.map(r => `<th>${SX_TAG[r.k]}<small>${esc(fmtDay(r.d))}</small></th>`).join('')}</tr>`;
+  const body = used.map(([n, f, fm]) => `<tr><td>${n}</td>${recs.map((r, i) => { const v = f(r), pv = i ? f(recs[i - 1]) : null, d = pv != null && v && pv ? v - pv : null;
+    return `<td>${v ? fm(v) : '—'}${d ? `<em class="${(n === 'Ціна результату' ? d < 0 : d > 0) ? 'cg' : 'cb'}">${d > 0 ? '+' : '−'}${fm(Math.abs(d))}</em>` : ''}</td>` }).join('')}</tr>`).join('');
+  const f0 = used[0], a = f0 && f0[1](recs[0]), b = f0 && f0[1](recs[recs.length - 1]);
+  const note = a && b && b > a ? `<p class="note">${f0[0]} виросло на ${sxF((b / a - 1) * 100, 0)}% від першого до останнього заміру.</p>` : '';
+  return `<div class="box sxdyn"><h2>Динаміка між замірами</h2><div class="sxtw"><table>${head}${body}</table></div>${note}</div>`;
+}
 function sxPostView() {
   const p = posts.find(x => x.id === sxOpen);
   if (!p) return `<div class="empty">Пост не знайдено. <a href="#stats">До статистики</a></div>`;
-  const others = sxPosts().filter(x => x.id !== p.id);
+  const others = sxPosts().filter(x => x.id !== p.id), kind = sxPostTab === 'ads' ? 'ads' : 'ig';
   const head = `<a class="btn sxback" href="#stats">← Усі пости</a><div class="sxph">${thumb(p)}<div><h2>${esc(sxTitle(p))}</h2><div class="meta">${tags(p)}${p.type ? `<span>${esc(p.type)}</span>` : ''}<span>${esc(sxDate(p))}</span>${sxOut(p) ? '' : '<span class="pl">заплановано</span>'}</div>${p.link ? `<a class="lnk" href="${esc(p.link)}" target="_blank" rel="noopener">Відкрити пост ↗</a>` : ''}</div></div>
   <div class="seg sxtabs">${[['ig', 'Instagram'], ['ads', 'Meta Ads']].map(([k, n]) => `<button data-sxpt="${k}" aria-pressed="${sxPostTab === k}">${n}</button>`).join('')}</div>`;
-  if (sxPostTab === 'ads') {
-    const a = sxAD(p) || {}, m = sxADm(p), oth = others.map(sxADm).filter(Boolean);
+  const recs = sxRecs(p, kind).filter(sxHas);
+  const cur = recs.find(r => r.id === sxSel[kind]) || recs[recs.length - 1] || null;
+  const ed = sxEdit && sxEdit.kind === kind && sxEdit.post === p.id ? sxEdit : (!recs.length ? { kind, post: p.id, rec: { d: sxDefDate(p, sxOut(p) && sxAge(p, today()) >= 24 ? '30' : '7') } } : null);
+  const form = ed ? sxForm(p, kind, ed.rec) : '';
+  const recUI = sxRecUI(p, kind, recs, cur);
+  if (!cur) return head + recUI + form;
+  const basis = cur.k === 'x' ? 'last' : cur.k, lbl = `${SX_TAG[cur.k] === 'Замір' ? 'замір ' + fmtDay(cur.d) : SX_TAG[cur.k].toLowerCase()}`;
+  const cmpNote = `<p class="note">Показано: ${esc(lbl)}. Порівняння — з іншими постами ${basis === 'last' ? 'за їхніми останніми даними' : '«' + SX_TAG[basis].toLowerCase() + '»'}.</p>`;
+  if (kind === 'ads') {
+    const m = sxADm(p, cur), oth = others.map(x => sxADm(x, sxPick(x, 'ads', basis))).filter(Boolean);
     const av = k => avg(oth.filter(x => x[k] > 0), x => x[k]);
-    const form = `<form class="box sxf" data-sxsave="ads"><h2>Дані з Meta Ads Manager</h2><p class="note">Цифри за всю кампанію, де використано цей пост. Валюта: ${esc(sxCur())}.</p>
-    <div class="sxg">${SX_AD.map(([k, n, s]) => sxField(a, k, n + (k === 'spend' ? ', ' + sxCur() : ''), s)).join('')}
-    <label class="fl"><span>Тип результату</span><select name="rtype">${SX_RES.map(r => `<option${(a.rtype || 'Повідомлення') === r ? ' selected' : ''}>${r}</option>`).join('')}</select></label></div>
-    <div class="mini"><button class="btn cta" type="submit">Зберегти</button>${m ? '<button class="btn" type="button" data-sxclear="ads">Очистити</button>' : ''}</div></form>`;
-    const ana = m ? `<div class="box sxa"><h2>Аналіз реклами</h2><div class="tiles six">
+    const ana = `<div class="box sxa"><h2>Аналіз реклами</h2>${cmpNote}<div class="tiles six">
       ${sxTile('Ціна результату', m.cpr ? sxMoney(m.cpr) : '—', sxCmp(m.cpr, av('cpr'), 'down'), 1)}${sxTile('CTR', sxF(m.ctr, 2) + '%', sxCmp(m.ctr, av('ctr')))}${sxTile('CPC', m.cpc ? sxMoney(m.cpc) : '—', sxCmp(m.cpc, av('cpc'), 'down'))}
       ${sxTile('CPM', m.cpm ? sxMoney(m.cpm) : '—', sxCmp(m.cpm, av('cpm'), 'down'))}${sxTile('Частота', m.freq ? sxF(m.freq) : '—', '')}${sxTile(esc(m.rtype), sxInt(m.res), '')}</div>
-      <ul>${sxADNotesOne(m).map(sxNoteH).join('')}</ul></div>` : '';
-    const totSp = sum(sxPosts().filter(sxInPer).map(sxADm).filter(Boolean), x => x.spend), om = sxIGm(p);
-    const mx = m ? sxMetricsBox(sxADMetrics(m, sxRefOf(oth), { total: totSp, org: om && om.reach }), 'Розбір кожної метрики') : '';
-    return head + ana + mx + form;
+      <ul>${sxADNotesOne(m).map(sxNoteH).join('')}</ul></div>`;
+    const totSp = sum(sxPosts().filter(sxInPer).map(x => sxADm(x)).filter(Boolean), x => x.spend), om = sxIGm(p, sxPick(p, 'ig', basis) || sxPick(p, 'ig', 'last'));
+    const mx = sxMetricsBox(sxADMetrics(m, sxRefOf(oth), { total: totSp, org: om && om.reach }), 'Розбір кожної метрики');
+    return head + recUI + form + ana + sxDyn(p, 'ads', recs) + mx;
   }
-  const s = sxIG(p) || {}, m = sxIGm(p), oth = others.map(sxIGm).filter(x => x && x.reach);
+  const m = sxIGm(p, cur), oth = others.map(x => sxIGm(x, sxPick(x, 'ig', basis))).filter(x => x && x.reach);
   const av = k => avg(oth, x => x[k]);
-  const form = `<form class="box sxf" data-sxsave="ig"><h2>Дані з Instagram</h2><p class="note">Instagram → пост → «Переглянути статистику». Можна заповнити не все.</p>
-  <div class="sxg">${SX_IG.filter(([k]) => k !== 'watch' || VERT.includes(p.type) || (s.watch)).map(([k, n, sub]) => sxField(s, k, n, sub)).join('')}</div>
-  <div class="mini"><button class="btn cta" type="submit">Зберегти</button>${m ? '<button class="btn" type="button" data-sxclear="ig">Очистити</button>' : ''}</div></form>`;
-  const ana = m ? `<div class="box sxa"><h2>Аналіз поста</h2><div class="tiles six">
+  const ana = `<div class="box sxa"><h2>Аналіз поста</h2>${cmpNote}<div class="tiles six">
     ${sxTile('Охоплення', sxInt(m.reach), sxCmp(m.reach, av('reach')), 1)}${sxTile('ER', sxF(m.er) + '%', sxCmp(m.er, av('er')))}${sxTile('Взаємодії', sxInt(m.inter), sxCmp(m.inter, av('inter')))}
     ${sxTile('Збереження', sxInt(m.saves), m.reach ? sxF(m.sr) + '% від охопл.' : '')}${sxTile('Поширення', sxInt(m.shares), m.reach ? sxF(m.shr) + '% від охопл.' : '')}${sxTile('Підписки', sxInt(m.follows), m.reach && m.follows ? sxF(m.fr) + ' на 1000' : '')}</div>
-    <ul>${sxIGNotesOne(m, oth).map(sxNoteH).join('')}</ul>${oth.length ? '' : '<p class="note">Порівняння з іншими постами з\'явиться, коли внесеш дані ще хоча б для одного.</p>'}</div>` : '';
-  return head + ana + form;
+    <ul>${sxIGNotesOne(m, oth).map(sxNoteH).join('')}</ul>${oth.length ? '' : '<p class="note">Порівняння з іншими постами зʼявиться, коли внесеш такі ж заміри ще хоча б для одного.</p>'}</div>`;
+  return head + recUI + form + ana + sxDyn(p, 'ig', recs);
+}
+function sxDefDate(p, k) {
+  if (!p.date || k === 'x') return today();
+  const d = addD(p.date, k === '30' ? 30 : 7); return d > today() ? today() : d;
 }
 function sxIGNotesOne(m, oth) {
   const n = [], aR = avg(oth, x => x.reach), aE = avg(oth, x => x.er);
@@ -1962,9 +2031,15 @@ MA.addEventListener('click', e => {
   const t = el.closest('[data-sxtab]'); if (t) { sxTab = t.dataset.sxtab; sxCopied = false; render(); return }
   const pr = el.closest('[data-sxper]'); if (pr) { sxPer = pr.dataset.sxper; sxCopied = false; render(); return }
   const pt = el.closest('[data-sxpt]'); if (pt) { sxPostTab = pt.dataset.sxpt; render(); return }
-  const o = el.closest('[data-sxo]'); if (o) { sxPostTab = sxTab === 'ads' ? 'ads' : 'ig'; location.hash = 'st-' + o.dataset.sxo; return }
-  const c = el.closest('[data-sxcur]'); if (c) { settings = { ...settings, cur: c.dataset.sxcur }; render(); if (db) db.doc('settings/main').set(settings).catch(() => toast('Не збереглось')); return }
-  const cl = el.closest('[data-sxclear]'); if (cl) { const p = posts.find(x => x.id === sxOpen); if (!p) return; const k = cl.dataset.sxclear; const n = { ...p, [k]: null }; if (k === 'ig') n.stats = {}; save(n); toast('Дані очищено'); return }
+  const o = el.closest('[data-sxo]'); if (o) { sxPostTab = sxTab === 'ads' ? 'ads' : 'ig'; sxEdit = null; sxDelArm = null; sxSel = { ig: null, ads: null }; location.hash = 'st-' + o.dataset.sxo; return }
+  const bs = el.closest('[data-sxbasis]'); if (bs) { sxBasis = bs.dataset.sxbasis; render(); return }
+  const kind = sxPostTab === 'ads' ? 'ads' : 'ig', P = () => posts.find(x => x.id === sxOpen);
+  const rc = el.closest('[data-sxrec]'); if (rc) { sxSel[kind] = rc.dataset.sxrec; sxEdit = null; sxDelArm = null; render(); return }
+  const ad = el.closest('[data-sxadd]'); if (ad) { const p = P(); if (!p) return; sxDelArm = null; sxEdit = { kind, post: p.id, rec: { d: sxDefDate(p, ad.dataset.sxadd) } }; render(); setTimeout(() => document.querySelector('[data-sxsave]')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); return }
+  const ed = el.closest('[data-sxedit]'); if (ed) { const p = P(); if (!p) return; const r = sxRecs(p, kind).find(x => x.id === ed.dataset.sxedit); if (!r) return; sxDelArm = null; sxEdit = { kind, post: p.id, rec: { ...r } }; render(); setTimeout(() => document.querySelector('[data-sxsave]')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); return }
+  if (el.closest('[data-sxcancel]')) { sxEdit = null; render(); return }
+  const dl = el.closest('[data-sxdel]'); if (dl) { const id = dl.dataset.sxdel; if (sxDelArm !== id) { sxDelArm = id; render(); return } sxDelArm = null; const p = P(); if (!p) return;
+    const l = sxRecs(p, kind).filter(x => x.id !== id), n = { ...p, [kind + 'S']: l, [kind]: null }; if (kind === 'ig') n.stats = {}; sxSel[kind] = null; sxEdit = null; save(n); toast('Замір видалено'); return }
   const sd = el.closest('[data-sxsubdel]'); if (sd) { const k = sd.dataset.sxsubdel; if (sxSubDel !== k) { sxSubDel = k; render(); return } sxSubDel = null; sxSaveSubs(sxSubs().filter(x => x.d + '|' + x.n + '|' + (x.at || 0) !== k)); toast('Запис видалено'); return }
   if (el.closest('[data-sxcopy]')) {
     const txt = sxReport();
@@ -1982,11 +2057,16 @@ MA.addEventListener('submit', e => {
   const f = e.target.closest && e.target.closest('[data-sxsave]'); if (!f) return;
   e.preventDefault(); e.stopImmediatePropagation();
   const p = posts.find(x => x.id === sxOpen); if (!p) return;
-  const k = f.dataset.sxsave, fd = new FormData(f), o = { at: Date.now() };
-  for (const [n, v] of fd.entries()) o[n] = n === 'rtype' ? v : (String(v).trim() === '' ? '' : Math.max(0, +String(v).replace(',', '.')) || 0);
-  const np = { ...p, [k]: o };
-  if (k === 'ig') np.stats = { reach: o.reach, likes: o.likes, saves: o.saves, com: o.comments };
-  save(np); toast('Збережено · аналіз оновлено');
+  const k = f.dataset.sxsave, fd = new FormData(f), id = String(fd.get('id') || ''), d = String(fd.get('d') || today());
+  const o = { at: Date.now(), d, k: sxTagOf(p, d), by: window.cpMe?.name || '' };
+  for (const [n, v] of fd.entries()) { if (n === 'id' || n === 'd') continue; o[n] = n === 'rtype' ? v : (String(v).trim() === '' ? '' : Math.max(0, +String(v).replace(',', '.')) || 0) }
+  if (!sxHas(o)) { toast('Впиши хоча б одну цифру'); return }
+  const l = sxRecs(p, k).filter(sxHas); const ix = l.findIndex(x => x.id === id);
+  if (ix >= 0) l[ix] = { ...l[ix], ...o }; else l.push({ ...o, id: uid() });
+  l.sort((a, b) => a.d.localeCompare(b.d));
+  const np = { ...p, [k + 'S']: l, [k]: null }; if (k === 'ig') np.stats = {};
+  sxSel[k] = ix >= 0 ? id : l.find(x => x.at === o.at)?.id || null; sxEdit = null;
+  save(np); toast(ix >= 0 ? 'Замір оновлено' : 'Замір збережено · ' + SX_TAG[o.k].toLowerCase());
 }, true);
 
 setSync(false,'Підключення…');route();
