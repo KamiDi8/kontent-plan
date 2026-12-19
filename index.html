@@ -848,6 +848,14 @@ h1{font-size:clamp(30px,6vw,44px);text-transform:uppercase;letter-spacing:.01em}
 .tm .nm{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis}
 .tm small{color:var(--mut);font-weight:700}
 .tm button{min-height:34px;padding:0 10px;border-radius:7px;background:light-dark(#ffe9e9,#3a1518);color:#f03e3e;font-weight:800;font-size:12.5px}
+#teamtop{position:relative}#teamtop.hasreq:after{content:attr(data-n);position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#f03e3e;color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;padding:0 5px;animation:pop .4s}
+.treqh{font-size:13px;color:var(--mut);margin:14px 0 6px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}.treqh em{font-style:normal;background:#f03e3e;color:#fff;border-radius:10px;padding:1px 7px;margin-left:4px}
+.tm.rq{background:color-mix(in srgb,#ffd23f 16%,var(--card));border-radius:10px;padding:10px;flex-wrap:wrap}.tm .nm b{color:var(--ink)}.tm .nm small{color:var(--mut)}
+.rqb{display:flex;gap:6px;margin-left:auto}.rqb button{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:800}.rqb .ok{background:#2f9e44;color:#fff;border-color:#2f9e44}
+#reqbar{position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:120;display:flex;gap:10px;align-items:center;background:var(--ink);color:var(--bg);padding:10px 12px 10px 16px;border-radius:12px;box-shadow:0 10px 30px #0004;font-size:14px;max-width:calc(100vw - 24px);animation:up .4s}
+#reqbar button{min-height:34px;padding:0 12px;border-radius:8px;background:var(--bg);color:var(--ink);font-weight:800}#reqbar [data-x]{background:none;color:inherit;font-size:20px;padding:0 6px}
+.lwspin{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);font-weight:700;margin:4px 0 10px}.lwspin i{width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:spin 1s linear infinite}
+.lwspin.pulse{animation:pop .4s}@keyframes spin{to{transform:rotate(360deg)}}
 #tadd{display:flex;gap:8px}#tadd input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--card);font-size:16px}
 </style>
 <div id="login" hidden>
@@ -855,6 +863,7 @@ h1{font-size:clamp(30px,6vw,44px);text-transform:uppercase;letter-spacing:.01em}
     <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true" style="width:24px;height:24px;color:var(--acc)"><rect x="8" y="12" width="48" height="44" rx="12" fill="none" stroke="currentColor" stroke-width="8"/><path d="M8 28h48" stroke="currentColor" stroke-width="8"/><circle cx="48" cy="12" r="9" fill="#ffd23f"/></svg>Контент-план</div>
     <h2>Вхід</h2>
     <p>Той самий акаунт, що й у Просторі.</p>
+    <input id="lname" type="text" placeholder="Імʼя та прізвище" autocomplete="name" hidden>
     <input id="lem" type="email" placeholder="Пошта" autocomplete="username" required>
     <input id="lpw" type="password" placeholder="Пароль" autocomplete="current-password" required>
     <div class="err" id="lerr"></div>
@@ -862,14 +871,16 @@ h1{font-size:clamp(30px,6vw,44px);text-transform:uppercase;letter-spacing:.01em}
     <a href="#" id="lmode" class="lmode">Немає акаунта? Створити</a>
   </form>
   <div id="lwait" class="lbox" hidden>
-    <h2>Майже готово</h2>
-    <p>Ти увійшов як <b id="lwem"></b>, але ще не доданий у команду. Попроси власника контент-плану додати цю пошту в розділі «Команда».</p>
-    <button id="lwre">Перевірити ще раз</button>
+    <h2 id="lwh">Запит надіслано</h2>
+    <p id="lwp">Ти увійшов як <b id="lwem"></b>. Запит на доступ надіслано адміністратору — щойно він підтвердить, програма відкриється сама.</p>
+    <div class="lwspin" id="lwspin"><i></i>Очікуємо підтвердження…</div>
+    <button id="lwre">Перевірити зараз</button>
     <a href="#" id="lwout" class="lmode">Вийти</a>
   </div>
 </div>
 <div id="team" hidden><div class="tbox"><div class="ph"><h2 style="margin:0">Команда</h2><button class="btn sq" id="tclose" aria-label="Закрити">×</button></div>
  <p class="note">Усі учасники бачать і редагують ті самі пости, дошку, календар і статистику.</p>
+ <div id="treq"></div>
  <div id="tlist"></div>
  <form id="tadd" hidden><input id="tem" type="email" placeholder="Пошта колеги" required><button class="btn cta">Додати</button></form>
  <p class="note small" id="thint"></p></div></div>
@@ -880,21 +891,34 @@ const SB_URL='https://yzmblkrufsmodzyviyfo.supabase.co',SB_KEY='sb_publishable_O
 const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
 let uid=null,WS=null,ME=null,ready,resolveReady,signup=false;ready=new Promise(r=>resolveReady=r);
 const L=document.getElementById('login');
+let waitT=null;
+async function waitAccess(user){const{data:st}=await sb.rpc('cp_request_access',{p_name:user.user_metadata?.name||''});
+ if(st==='member'){location.reload();return}
+ L.hidden=false;document.getElementById('lform').hidden=true;document.getElementById('lwait').hidden=false;document.getElementById('lwem').textContent=user.email;
+ clearInterval(waitT);waitT=setInterval(()=>checkAccess(user),10000)}
+async function checkAccess(user,manual){const{data:w}=await sb.rpc('cp_my_ws');if(w){clearInterval(waitT);location.reload();return}
+ const{data:r}=await sb.from('cp_requests').select('user_id').eq('user_id',user.id).maybeSingle();
+ const h=document.getElementById('lwh'),p=document.getElementById('lwp'),sp=document.getElementById('lwspin'),b=document.getElementById('lwre');
+ if(!r){clearInterval(waitT);h.textContent='Запит відхилено';p.innerHTML='Адміністратор відхилив доступ для <b>'+esc2(user.email)+'</b>. Якщо це помилка — надішли запит ще раз.';sp.hidden=true;b.textContent='Надіслати запит ще раз';b.dataset.again='1'}
+ else if(manual){sp.classList.remove('pulse');void sp.offsetWidth;sp.classList.add('pulse')}}
 async function enter(user){uid=user.id;const{data:w}=await sb.rpc('cp_my_ws');
- if(!w){L.hidden=false;document.getElementById('lform').hidden=true;document.getElementById('lwait').hidden=false;document.getElementById('lwem').textContent=user.email;return}
- WS=w;const{data:m}=await sb.from('cp_members').select('role,email').eq('user_id',uid).maybeSingle();
- ME={id:uid,email:user.email,name:(user.email||'').split('@')[0],role:m?.role||'member'};window.cpMe=ME;L.hidden=true;resolveReady()}
+ if(!w){await waitAccess(user);return}
+ WS=w;const{data:m}=await sb.from('cp_members').select('role,email,name').eq('user_id',uid).maybeSingle();
+ ME={id:uid,email:user.email,name:m?.name||user.user_metadata?.name||(user.email||'').split('@')[0],role:m?.role||'member'};window.cpMe=ME;L.hidden=true;resolveReady();
+ if(ME.role==='owner')watchRequests()}
 async function boot(){const{data}=await sb.auth.getSession();if(data.session)await enter(data.session.user);else L.hidden=false}
-document.getElementById('lmode').addEventListener('click',e=>{e.preventDefault();signup=!signup;document.querySelector('#lform h2').textContent=signup?'Реєстрація':'Вхід';document.getElementById('lgo').textContent=signup?'Створити акаунт':'Увійти';e.target.textContent=signup?'Вже є акаунт? Увійти':'Немає акаунта? Створити';document.getElementById('lpw').autocomplete=signup?'new-password':'current-password';document.getElementById('lerr').textContent=''});
-document.getElementById('lwre').addEventListener('click',async()=>{const{data}=await sb.auth.getSession();if(data.session)await enter(data.session.user)});
+document.getElementById('lmode').addEventListener('click',e=>{e.preventDefault();signup=!signup;document.querySelector('#lform h2').textContent=signup?'Реєстрація':'Вхід';document.getElementById('lgo').textContent=signup?'Створити акаунт':'Увійти';e.target.textContent=signup?'Вже є акаунт? Увійти':'Немає акаунта? Створити';document.getElementById('lpw').autocomplete=signup?'new-password':'current-password';document.getElementById('lname').hidden=!signup;document.getElementById('lname').required=signup;document.getElementById('lerr').textContent=''});
+document.getElementById('lwre').addEventListener('click',async e=>{const{data}=await sb.auth.getSession();if(!data.session)return;const b=e.currentTarget;
+ if(b.dataset.again==='1'){b.dataset.again='';document.getElementById('lwh').textContent='Запит надіслано';document.getElementById('lwp').innerHTML='Ти увійшов як <b id="lwem">'+esc2(data.session.user.email)+'</b>. Запит на доступ надіслано адміністратору — щойно він підтвердить, програма відкриється сама.';document.getElementById('lwspin').hidden=false;b.textContent='Перевірити зараз';await waitAccess(data.session.user);return}
+ await checkAccess(data.session.user,true)});
 document.getElementById('lwout').addEventListener('click',e=>{e.preventDefault();sb.auth.signOut()});
 document.getElementById('lform').addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('lgo'),er=document.getElementById('lerr');b.disabled=true;b.textContent='Входжу…';er.textContent='';
  const em=document.getElementById('lem').value.trim(),pw=document.getElementById('lpw').value;
  if(signup){if(pw.length<8){b.disabled=false;b.textContent='Створити акаунт';er.textContent='Пароль — щонайменше 8 символів';return}
-  const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname}});b.disabled=false;b.textContent='Створити акаунт';
+  const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname,data:{name:document.getElementById('lname').value.trim()}}});b.disabled=false;b.textContent='Створити акаунт';
   if(error){er.textContent=/already/i.test(error.message)?'Ця пошта вже зареєстрована — увійди':/disabled|not allowed/i.test(error.message)?'Реєстрацію вимкнено — попроси власника створити тобі акаунт':error.message;return}
   if(data.session){await enter(data.user);return}
-  er.style.color='var(--ink)';er.textContent='Готово! Підтверди пошту за посиланням з листа, потім повернись сюди і увійди.';document.getElementById('lmode').click();er.textContent='Підтверди пошту за посиланням з листа, потім увійди тут.';return}
+  document.getElementById('lmode').click();er.style.color='var(--ink)';er.textContent='Акаунт створено. Підтверди пошту за посиланням з листа, потім увійди тут — і адміністратору прийде запит на доступ.';return}
  const{data,error}=await sb.auth.signInWithPassword({email:em,password:pw});
  b.disabled=false;b.textContent='Увійти';if(error){er.textContent=/Invalid/.test(error.message)?'Невірна пошта або пароль':/confirm/i.test(error.message)?'Спершу підтвердь пошту за посиланням з листа':error.message;return}
  await enter(data.user)});
@@ -931,15 +955,30 @@ const mcp={snapshot:async()=>{const{data,error}=await sb.functions.invoke('cp-sn
 window.claude={use:async n=>{await ready;return{db,assets}[n]||null}};
 window.cpLogout=()=>sb.auth.signOut();
 const T=document.getElementById('team'),esc2=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function teamLoad(){const{data}=await sb.from('cp_members').select('user_id,role,email').order('added_at');const own=ME?.role==='owner';
- document.getElementById('tlist').innerHTML=(data||[]).map(m=>`<div class="tm"><span class="av">${esc2((m.email||'?')[0].toUpperCase())}</span><span class="nm">${esc2(m.email)}${m.user_id===uid?' (ти)':''}</span><small>${m.role==='owner'?'власник':'учасник'}</small>${own&&m.user_id!==uid?`<button data-rm="${esc2(m.user_id)}">Прибрати</button>`:''}</div>`).join('');
- document.getElementById('tadd').hidden=!own;document.getElementById('thint').textContent=own?'Колега спершу створює акаунт у цьому застосунку («Немає акаунта? Створити»), потім ти додаєш його пошту тут.':'Додавати людей може власник.'}
+const ago2=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?'щойно':m<60?m+' хв тому':m<1440?Math.round(m/60)+' год тому':Math.round(m/1440)+' дн тому'};
+async function reqLoad(){if(ME?.role!=='owner')return[];const{data}=await sb.from('cp_requests').select('user_id,email,name,created_at').order('created_at');const l=data||[];
+ const b=document.getElementById('teamtop');b.dataset.n=l.length||'';b.classList.toggle('hasreq',!!l.length);return l}
+async function teamLoad(){const[{data},reqs]=await Promise.all([sb.from('cp_members').select('user_id,role,email,name').order('added_at'),reqLoad()]);const own=ME?.role==='owner';
+ document.getElementById('treq').innerHTML=own&&reqs.length?`<h3 class="treqh">Запити на доступ <em>${reqs.length}</em></h3>${reqs.map(r=>`<div class="tm rq"><span class="av">${esc2((r.name||r.email||'?')[0].toUpperCase())}</span><span class="nm">${r.name?`<b>${esc2(r.name)}</b><br>`:''}${esc2(r.email)}<br><small>${ago2(r.created_at)}</small></span><span class="rqb"><button class="ok" data-ok="${esc2(r.user_id)}">Підтвердити</button><button data-no="${esc2(r.user_id)}">Відхилити</button></span></div>`).join('')}`:'';
+ document.getElementById('tlist').innerHTML=`<h3 class="treqh">Учасники</h3>`+(data||[]).map(m=>`<div class="tm"><span class="av">${esc2((m.name||m.email||'?')[0].toUpperCase())}</span><span class="nm">${m.name?`<b>${esc2(m.name)}</b><br>`:''}${esc2(m.email)}${m.user_id===uid?' (ти)':''}</span><small>${m.role==='owner'?'адмін':'редагує все'}</small>${own&&m.user_id!==uid?`<button data-rm="${esc2(m.user_id)}">Прибрати</button>`:''}</div>`).join('');
+ document.getElementById('tadd').hidden=!own;document.getElementById('thint').textContent=own?'Новий колега реєструється в застосунку («Немає акаунта? Створити») — тобі приходить запит сюди, і після підтвердження він бачить і редагує все. Або додай пошту вручну.':'Додавати людей може адміністратор.'}
+let reqKnown=null;
+function reqBanner(r){let bar=document.getElementById('reqbar');if(!bar){bar=document.createElement('div');bar.id='reqbar';document.body.appendChild(bar)}
+ bar.innerHTML=`<span>🔔 Запит на доступ: <b>${esc2(r.name||r.email)}</b>${r.name?' · '+esc2(r.email):''}</span><button data-open>Переглянути</button><button data-x aria-label="Закрити">×</button>`;bar.hidden=false;
+ bar.onclick=e=>{if(e.target.closest('[data-open]')){bar.hidden=true;window.cpTeam()}else if(e.target.closest('[data-x]'))bar.hidden=true}}
+async function checkReqs(){const l=await reqLoad();if(reqKnown){const n=l.filter(r=>!reqKnown.has(r.user_id));if(n.length)reqBanner(n[n.length-1])}else if(l.length)reqBanner(l[l.length-1]);reqKnown=new Set(l.map(r=>r.user_id));if(!T.hidden)teamLoad()}
+function watchRequests(){checkReqs();sb.channel('cp-req').on('postgres_changes',{event:'*',schema:'public',table:'cp_requests'},()=>checkReqs()).subscribe();setInterval(checkReqs,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkReqs()})}
 window.cpTeam=()=>{T.hidden=false;teamLoad()};
 document.getElementById('tclose').onclick=()=>{T.hidden=true};T.addEventListener('click',e=>{if(e.target===T)T.hidden=true});
 document.getElementById('tadd').addEventListener('submit',async e=>{e.preventDefault();const em=document.getElementById('tem').value.trim(),h=document.getElementById('thint');
  const{data,error}=await sb.rpc('cp_add_member',{p_email:em});if(error){h.textContent='Помилка: '+error.message;return}
  h.textContent=data==='ok'?'Додано ✓ Колезі достатньо оновити застосунок.':data==='no_user'?'Такої пошти ще немає — нехай колега спершу створить акаунт у застосунку і підтвердить пошту.':data==='already'?'Ця людина вже в команді.':'Додавати може лише власник.';
  if(data==='ok'){document.getElementById('tem').value='';teamLoad()}});
+document.getElementById('treq').addEventListener('click',async e=>{const ok=e.target.closest('[data-ok]'),no=e.target.closest('[data-no]');if(!ok&&!no)return;const b=ok||no;
+ if(no&&b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Точно відхилити?';return}b.disabled=true;
+ const{data,error}=await sb.rpc(ok?'cp_approve_request':'cp_decline_request',{p_user:ok?ok.dataset.ok:no.dataset.no});
+ const bar=document.getElementById('reqbar');if(bar)bar.hidden=true;await teamLoad();
+ document.getElementById('thint').textContent=error?'Помилка: '+error.message:data==='ok'?(ok?'Доступ надано ✓ У людини програма відкриється сама протягом кількох секунд.':'Запит відхилено.'):'Не вдалося: '+data});
 document.getElementById('tlist').addEventListener('click',async e=>{const b=e.target.closest('[data-rm]');if(!b)return;if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Точно?';return}
  await sb.rpc('cp_remove_member',{p_user:b.dataset.rm});teamLoad()});
 boot();
